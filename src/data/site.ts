@@ -24,7 +24,7 @@ export const site = {
     { label: "TikTok", short: "TT", href: "https://www.tiktok.com/@theuxguy_jr" },
   ],
   nav: [
-    { label: "About", href: "/#introduction" },
+    { label: "About", href: "/about" },
     { label: "Case Studies", href: "/#case-studies" },
     { label: "Contact", href: "/#contact" },
   ],

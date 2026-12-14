@@ -414,6 +414,11 @@
     top: clamp(5.5rem, 22vw, 8rem);
     width: 9ch;
     font-size: 1rem;
+    /* On a narrow crop the tagline lands on the portrait instead of the pale
+       glass band it sits on at desktop widths, so the dark ink disappears.
+       Match the white-on-photo treatment the intro copy already uses. */
+    color: #fff;
+    text-shadow: 0 1px 20px rgba(0, 0, 0, 0.45);
   }
   .wordmark {
     top: auto;
