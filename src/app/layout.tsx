@@ -69,8 +69,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${satoshi.variable} ${inter.variable} ${bebas.variable}`}>
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Nav />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Analytics />
         <VisitPing />
         <SessionTracker />

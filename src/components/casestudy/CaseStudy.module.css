@@ -84,10 +84,6 @@
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
-.pageDark .metricTag {
-  color: #cbc7be; /* AA on the chip (>= 4.5:1) */
-  background: rgba(255, 255, 255, 0.09);
-}
 .pageDark .mock,
 .pageDark .wideInner {
   background: linear-gradient(135deg, #2b2a27, #201f1d);
@@ -156,8 +152,8 @@
 }
 .lead {
   margin: clamp(22px, 3vw, 34px) 0 0;
-  max-width: var(--cs-reading);
-  font-size: clamp(15px, 1vw, 18px);
+  max-width: min(var(--cs-reading), 34em);
+  font-size: clamp(17px, 1vw, 18px);
   line-height: 1.5;
   letter-spacing: -0.01em;
   color: var(--cs-muted);
@@ -182,7 +178,7 @@
 }
 .metaLabel {
   color: var(--cs-muted);
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 10px;
 }
 .metaValue {
@@ -207,7 +203,7 @@
 .caption {
   margin-top: 14px;
   margin-inline: auto;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cs-muted);
   letter-spacing: 0.01em;
   line-height: 1.45;
@@ -262,7 +258,7 @@
 }
 .mockLabel {
   color: rgba(0, 0, 0, 0.4);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   padding: 24px;
@@ -297,8 +293,11 @@
   font-weight: 600;
   margin: 0 0 clamp(14px, 2vw, 22px);
 }
+/* Body copy: 17-18px, capped near 70 characters a line so long studies
+   stay comfortable to read (was 15px on lines of ~108 characters). */
 .sectionCopy {
-  font-size: clamp(15px, 0.6rem + 0.35vw, 17px);
+  max-width: 34em; /* ~70 characters a line in Satoshi */
+  font-size: clamp(17px, 0.95rem + 0.2vw, 18px);
   line-height: 1.6;
   letter-spacing: -0.005em;
   color: var(--cs-muted);
@@ -398,38 +397,18 @@
   line-height: 1.4;
   color: var(--cs-ink);
 }
+/* The topic title, shown above a section's claim heading. */
+.groupEyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
 /* When a kicker subtitle follows, sit it tight under the heading. */
 .groupHeading:has(+ .sectionLead) {
   margin-bottom: 8px;
-}
-
-/* ---- Identity row (showcase heroes: project name + inline meta) ---------- */
-.identityRow {
-  display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
-  align-items: end;
-  margin-top: clamp(1.25rem, 3vw, 2.25rem);
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-  border-top: 1px solid var(--cs-rule);
-}
-.identityName {
-  margin: 0;
-  font-size: clamp(40px, 6vw, 84px);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  font-weight: 700;
-}
-.metaInline {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
-  padding-bottom: 0.4rem;
-}
-.metaInline .metaLabel {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 11px;
 }
 
 /* =============================================================
@@ -462,7 +441,7 @@
 }
 .bannerEyebrow {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
@@ -528,7 +507,7 @@
   line-height: 1.16;
 }
 .cardBody {
-  font-size: clamp(13px, 0.9vw, 15px);
+  font-size: clamp(15px, 0.9vw, 16px);
   line-height: 1.5;
   color: var(--cs-muted);
   margin: 0;
@@ -553,7 +532,7 @@
   border-top: 2px solid var(--cs-ink);
 }
 .tnum {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cs-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -564,7 +543,7 @@
   line-height: 1.16;
 }
 .tsub {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cs-muted);
 }
 
@@ -579,7 +558,7 @@
 }
 .decisionTag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cs-muted);
@@ -638,7 +617,7 @@
 }
 .evoHead {
   padding-bottom: 14px;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cs-muted);
@@ -793,7 +772,7 @@
     border-color 0.22s var(--ease-out);
 }
 .chapterLabel {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.01em;
   white-space: nowrap;
   color: var(--rail-muted);
@@ -902,7 +881,7 @@
   text-align: right;
 }
 .pagerKicker {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cs-muted);
   letter-spacing: -0.01em;
 }
@@ -939,7 +918,7 @@
   justify-content: space-between;
   gap: 24px;
   color: rgba(255, 255, 255, 0.65);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* =============================================================
@@ -1061,30 +1040,12 @@
 }
 
 .metricIndex {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cs-muted);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
 
-.metricTag {
-  font-size: 11px;
-  letter-spacing: 0.01em;
-  color: #396aef; /* Doorvest blue */
-  background: rgba(57, 106, 239, 0.1);
-  border-radius: 999px;
-  padding: 5px 12px;
-  white-space: nowrap;
-}
-
-/* Title moved into the overview row (studies with a showcase hero). */
-.overviewTitle {
-  margin: 0 0 clamp(0.75rem, 2vw, 1.15rem);
-  font-size: clamp(1.3rem, 1rem + 1.6vw, 2rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-}
 
 /*
  * A media block that asks for `bleed` runs edge to edge. `.bleed` already
@@ -1186,8 +1147,7 @@
   .sectionSplit,
   .metricsRow,
   .overviewRow,
-  .groupBlock,
-  .identityRow {
+  .groupBlock {
     grid-template-columns: 1fr;
     gap: clamp(0.6rem, 3vw, 1rem);
   }
@@ -1205,10 +1165,6 @@
   }
   .groupMediaImg {
     max-width: 220px;
-  }
-  .identityRow {
-    align-items: start;
-    gap: clamp(1.25rem, 4vw, 1.75rem);
   }
   /* The group's content gap can shrink on a phone. */
   .groupContent {

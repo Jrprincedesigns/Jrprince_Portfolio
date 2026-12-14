@@ -18,6 +18,40 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.direct a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-size: var(--step-0);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.direct a:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -162,8 +196,8 @@
 }
 
 .social {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -187,7 +221,15 @@
   outline: none;
   color: #fff;
   font-size: var(--step-0);
+  min-height: 44px;
   padding: 0.5rem;
+}
+
+/* 16px on touch screens stops iOS from zooming the page on focus. */
+@media (pointer: coarse) {
+  .input {
+    font-size: 16px;
+  }
 }
 
 .input::placeholder {
@@ -196,8 +238,8 @@
 
 .sendBtn {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: 50%;

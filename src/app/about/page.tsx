@@ -81,6 +81,11 @@ export default function AboutPage() {
           <div className={styles.col}>
             <h2 className={styles.colTitle}>Elsewhere</h2>
             <ul className={styles.list}>
+              <li>
+                <a href={`mailto:${site.email}`} className={styles.link}>
+                  Email
+                </a>
+              </li>
               {site.socials.map((s) => (
                 <li key={s.href}>
                   <Link

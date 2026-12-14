@@ -10,7 +10,13 @@ export const site = {
   wordmark: { lead: "LENX", mid: "PRINCE", tail: "DESIGN." },
   shortName: "LENXPRINCE",
   role: "Senior Product Designer",
+  /** Short art line set over the portrait in the scrolling hero. */
   tagline: "Designing Intelligence for Modern Products",
+  /** Plain statement for the first screen: what he does, in his own words
+   *  (the About page headline), and the domains he works in. */
+  positioning:
+    "I design the system first, then the details that make it feel intuitive.",
+  focus: "Fintech · Healthcare · Creator platforms",
   description:
     "Lennox Prince is a Senior Product Designer and founder in Dallas, TX, " +
     "working across UX, AI, and development in fintech, healthcare, and " +

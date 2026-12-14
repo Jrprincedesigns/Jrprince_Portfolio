@@ -141,11 +141,19 @@
 }
 
 .splashPositioning {
-  max-width: 24ch;
-  font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.85rem);
-  font-weight: 300;
-  color: #555;
+  max-width: 32ch;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #444;
   animation: settle 0.9s var(--ease-out) 0.18s both;
+}
+
+.splashFocus {
+  font-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9rem);
+  font-weight: 500;
+  color: #444;
+  animation: settle 0.9s var(--ease-out) 0.21s both;
 }
 
 .splashBadges {
@@ -153,10 +161,10 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.1rem;
-  font-size: clamp(0.64rem, 0.61rem + 0.15vw, 0.72rem);
+  font-size: clamp(0.8125rem, 0.79rem + 0.1vw, 0.85rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8a8a8a;
+  color: #666;
   animation: settle 0.9s var(--ease-out) 0.24s both;
 }
 .splashBadgeDot {
@@ -175,6 +183,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.55rem 1.15rem;
+  min-height: 44px;
   border: 1px solid #0a0a0a;
   border-radius: 999px;
   font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
@@ -207,6 +216,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.6rem 1.2rem;
+  min-height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
   font-size: 0.8rem;

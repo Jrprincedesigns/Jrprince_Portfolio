@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "secure-file-sharing",
-    outcome: { value: "$14M+", label: "Invested off the 0→1 product design" },
+    outcome: { value: "$14M+", label: "Raised during the 0→1 period" },
     title: "Rethinking",
     titleHighlight: "Secure File Sharing",
     theme: "black",

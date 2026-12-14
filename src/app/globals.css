@@ -53,8 +53,9 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
   /* Compact fluid type scale — 13px body on desktop, responsive below. */
-  --step--1: clamp(0.72rem, 0.7rem + 0.08vw, 0.78rem);
-  --step-0: clamp(0.78rem, 0.75rem + 0.13vw, 0.8125rem);
+  /* Floors at 13px so no running text drops below it. */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.08vw, 0.85rem);
+  --step-0: clamp(0.8125rem, 0.78rem + 0.13vw, 0.875rem);
   --step-1: clamp(0.9rem, 0.85rem + 0.22vw, 1rem);
   --step-2: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
   --step-3: clamp(1.3rem, 1.1rem + 0.85vw, 1.9rem);
@@ -211,4 +212,26 @@ h4 {
     #070708 100%
   );
   color: #fff;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+main:focus {
+  outline: none;
 }

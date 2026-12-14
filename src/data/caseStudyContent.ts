@@ -100,6 +100,8 @@ export interface CaseStudyContent {
    * with nothing measured omits this and the hero renders no result row.
    */
   outcomes?: CaseStat[];
+  /** Heading for the outcomes row; defaults to "Key metrics". */
+  outcomesLabel?: string;
   /** The shipped product. Renders the hero's "View site" link when present. */
   liveUrl?: string;
   /** Label for that link; defaults to "View site". */
@@ -202,8 +204,9 @@ const doorvest: CaseStudyContent = {
         {
           kind: "section",
           title: "The problem space",
+          kicker: "Buying a rental property you'll never walk through is a lot to ask of someone.",
           body: [
-            "Buying a rental property you'll never walk through is a lot to ask of someone. Most first-time investors didn't fully understand cash flow, appreciation, or reserve costs, and they had no real sense of how day-to-day tenant management worked. We were asking them to wire a large sum toward a house they'd only ever seen in photos.",
+            "Most first-time investors didn't fully understand cash flow, appreciation, or reserve costs, and they had no real sense of how day-to-day tenant management worked. We were asking them to wire a large sum toward a house they'd only ever seen in photos.",
             "Almost everything came back to confidence. Before committing, people wanted to see the renovation work, understand how a home was underwritten, and know what returns to expect. The existing funnel was built around control instead of momentum, so every manual handoff added another delay and another reason to hesitate. That hesitation showed up directly in drop-off and weak repeat activity.",
           ],
         },
@@ -252,8 +255,9 @@ const doorvest: CaseStudyContent = {
         {
           kind: "section",
           title: "Core product insight",
+          kicker: "People weren't all using Doorvest the same way.",
           body: [
-            "One pattern cut through everything: people weren't all using Doorvest the same way. Newer investors needed education and reassurance before they'd act. Experienced investors wanted the opposite: fast access to the numbers and sharper filters so they could move quickly.",
+            "Newer investors needed education and reassurance before they'd act. Experienced investors wanted the opposite: fast access to the numbers and sharper filters so they could move quickly.",
             "That split changed how I approached the work. One linear funnel was never going to fit both. The product had to flex to how confident and how decisive each person was in the moment.",
           ],
         },
@@ -303,9 +307,10 @@ const doorvest: CaseStudyContent = {
         {
           kind: "section",
           title: "“Doormatch” preference matching",
+          kicker: "I argued against a standalone swipe experience.",
           body: [
             "Instead of a separate swipe app, I put Like and Dislike buttons on each property card. It borrowed the familiarity of swiping without pulling people out of the browsing flow. When someone liked a home, we recorded its attributes: location, price, home type, and so on.",
-            "I argued against a standalone swipe experience. It would have rewarded novelty over real decisions and pulled people away from the actual investment. Those signals fed Doormatch, which surfaced homes likely to fit each person's criteria. It narrowed the field for them over time, without anyone filling out a preferences form.",
+            "A swipe app would have rewarded novelty over real decisions and pulled people away from the actual investment. Those signals fed Doormatch, which surfaced homes likely to fit each person's criteria. It narrowed the field for them over time, without anyone filling out a preferences form.",
             "It personalized the marketplace and gave the sales team a read on what each person wanted, without the constant back-and-forth.",
           ],
         },
@@ -320,8 +325,9 @@ const doorvest: CaseStudyContent = {
         {
           kind: "section",
           title: "Dashboard evolution",
+          kicker: "Reserving a home was only half the journey.",
           body: [
-            "Reserving a home was only half the journey. Ownership itself was scattered across emails, spreadsheets, and manual back-and-forth. Investors had no single place to see what they owned or how it was performing.",
+            "Ownership itself was scattered across emails, spreadsheets, and manual back-and-forth. Investors had no single place to see what they owned or how it was performing.",
             "I pulled the whole ownership lifecycle into one dashboard: portfolio performance, renovation status, leases, and documents. Owning through Doorvest became as self-serve as buying through it.",
           ],
         },
@@ -349,8 +355,9 @@ const doorvest: CaseStudyContent = {
           // Title matches the group label so no redundant heading renders — the
           // "Impact" left label serves as the header, like the other sections.
           title: "Impact",
+          kicker: "The platform took friction out for investors and internal teams at once.",
           body: [
-            "The platform took friction out for investors and internal teams at once. Bringing discovery, evaluation, and reservation into one place removed the manual coordination that had bottlenecked the sales team. It also gave everyone a shared view across investor demand, acquisitions, and operations.",
+            "Bringing discovery, evaluation, and reservation into one place removed the manual coordination that had bottlenecked the sales team. It also gave everyone a shared view across investor demand, acquisitions, and operations.",
             "The clearest signal was engagement. Before, plenty of people finished onboarding without ever creating an account and drifted off. Once discovery and reservation lived in the product, they had a reason to stay and keep browsing. That shift, a design and product call the Head of Product and I made together and defended to the CEO and CTO, is where the lift in engagement and retention came from.",
           ],
         },
@@ -368,8 +375,9 @@ const doorvest: CaseStudyContent = {
         {
           kind: "section",
           title: "Reflection",
+          kicker: "My biggest takeaway was how emotional these decisions are.",
           body: [
-            "My biggest takeaway was how emotional these decisions are. People weren't only weighing returns. They were deciding whether to hand a company a life-changing amount of money for a house they'd never set foot in.",
+            "People weren't only weighing returns. They were deciding whether to hand a company a life-changing amount of money for a house they'd never set foot in.",
             "Over four years, Doorvest grew from a fragmented, operator-heavy service into a product that carries someone through the whole arc of investing: finding a home, reserving it, managing a portfolio, and the long tail of ownership.",
           ],
         },
@@ -417,6 +425,9 @@ const superfile: CaseStudyContent = {
     { label: "Team", value: "CEO, CTO, PM · 7 engineers" },
     { label: "Timeline", value: "2024 – 2025" },
   ],
+  // These are scope markers more than measured results, so the row is not
+  // called "Key metrics" here.
+  outcomesLabel: "At a glance",
   outcomes: [
     { value: "$14M+", label: "Raised during Superfile's 0→1 period; investors operated the working flow themselves" },
     { value: "0 → 1", label: "First working pay-to-unlock flow, shipped end to end" },
@@ -707,8 +718,7 @@ const synctera: CaseStudyContent = {
   ],
   outcomes: [
     { value: "20%", label: "Fewer wrongful transaction blocks, before vs. after" },
-    { value: "3→1", label: "Fragmented tools unified into one in-context flow" },
-    { value: "1", label: "Source of truth for every case decision" },
+    { value: "3→1", label: "Fragmented tools unified into one in-context flow: a single source of truth for every case decision" },
   ],
   // Chapter rail derives from the group labels below (Doorvest-style layout).
   blocks: [
@@ -812,8 +822,9 @@ const synctera: CaseStudyContent = {
         {
           kind: "section",
           title: "Reduced Coordination Noise",
+          kicker: "Analysts needed to stay informed without being interrupted constantly.",
           body: [
-            "Analysts needed to stay informed without being interrupted constantly. So instead of broadcasting every notification, alerts only fired on a clear signal, like a mention or a case someone was actively watching.",
+            "Instead of broadcasting every notification, alerts only fired on a clear signal, like a mention or a case someone was actively watching.",
             "For teams that lived in Slack, case notifications flowed into shared channels, pulling coordination back to the record without pulling people out of their work.",
           ],
         },
@@ -1301,8 +1312,9 @@ const ambasdr: CaseStudyContent = {
         {
           kind: "section",
           title: "Reflection",
+          kicker: "The hardest part of Ambasdr wasn't getting the AI to respond.",
           body: [
-            "The hardest part of Ambasdr wasn't getting the AI to respond. It was making sure each response felt accurate, controlled, and true to the person behind it. AI usually gets talked about in terms of speed and automation. But once it's speaking for someone, the real question is trust.",
+            "It was making sure each response felt accurate, controlled, and true to the person behind it. AI usually gets talked about in terms of speed and automation. But once it's speaking for someone, the real question is trust.",
             "If Ambasdr works ten years from now, the proof won't be that everyone uses AI. It'll be that people can show up as their full professional, creative, and entrepreneurial selves in one place, instead of being boxed in by LinkedIn, Linktree, resumes, portfolios, or a pile of context-free links.",
             "The bigger lesson: AI product design isn't primarily about adding a chat interface. It's about defining what the system knows, where that knowledge comes from, who controls it, how identity is represented, and how one product stays coherent across platforms. My job was to connect those decisions across strategy, architecture, interface, and implementation, because the product couldn't be solved inside a single discipline.",
           ],
@@ -1350,7 +1362,7 @@ const pareto: CaseStudyContent = {
   outcomes: [
     { value: "25%", label: "Reduction in task completion time" },
     { value: "30%", label: "Decrease in user error rates" },
-    { value: "20%", label: "Increase in new subscriptions" },
+    { value: "20%", label: "More new subscriptions over the two years that followed; design was one contributor" },
   ],
   // Chapter rail derives from the group labels below (Doorvest-style layout).
   blocks: [
@@ -1546,8 +1558,9 @@ const pareto: CaseStudyContent = {
         {
           kind: "section",
           title: "Reflection",
+          kicker: "The lasting lesson wasn't about any one dashboard.",
           body: [
-            "The lasting lesson wasn't about any one dashboard. It was that in enterprise analytics the interface is only as trustworthy as the system beneath it, and a design system is what makes that trust repeatable across products, teams, and years.",
+            "It was that in enterprise analytics the interface is only as trustworthy as the system beneath it, and a design system is what makes that trust repeatable across products, teams, and years.",
             "If I ran it again, I'd bring analysts into the migration earlier. The redesign landed, but adoption is its own design problem, and the people living in the old dashboards needed more runway to trust the new ones.",
           ],
         },
