@@ -185,14 +185,14 @@ const doorvest: CaseStudyContent = {
     "doing something most had never done before: buying and managing a rental home " +
     "in a city they'd never visit.",
   meta: [
-    { label: "Role", value: "Founding Product Designer" },
+    { label: "Role", value: "Founding Product Designer · later contractor" },
     { label: "Industry", value: "Proptech · Fintech · B2C" },
     { label: "Team", value: "Sole designer · ~6 engineers, with ops, sales, contractors & leadership" },
     { label: "Timeline", value: "2021 – 2025" },
   ],
   outcomes: [
-    { value: "+13.8%", label: "Visitor → active-investor conversion, post-launch" },
-    { value: "+40%", label: "Home reservations vs. the prior funnel" },
+    { value: "+13.8%", label: "Visitors who went on to reserve a home, in the 3 months after launch vs. the months before" },
+    { value: "+40%", label: "Home reservations, in the 3 months after launch vs. the months before" },
     { value: "~80%", label: "Uptick in visitors staying past 5 minutes (visits used to end around 40 seconds), over the 3 months after the 2022 marketplace launch" },
   ],
   blocks: [
@@ -312,6 +312,7 @@ const doorvest: CaseStudyContent = {
             "Instead of a separate swipe app, I put Like and Dislike buttons on each property card. It borrowed the familiarity of swiping without pulling people out of the browsing flow. When someone liked a home, we recorded its attributes: location, price, home type, and so on.",
             "A swipe app would have rewarded novelty over real decisions and pulled people away from the actual investment. Those signals fed Doormatch, which surfaced homes likely to fit each person's criteria. It narrowed the field for them over time, without anyone filling out a preferences form.",
             "It personalized the marketplace and gave the sales team a read on what each person wanted, without the constant back-and-forth.",
+            "The trade-off was mobile. Passing on a swipe app meant less attention on a dedicated mobile interaction. In return we didn't have to build swiping at all, and people could compare several homes at once instead of seeing them one at a time.",
           ],
         },
         {
@@ -357,7 +358,8 @@ const doorvest: CaseStudyContent = {
           title: "Impact",
           kicker: "The platform took friction out for investors and internal teams at once.",
           body: [
-            "Bringing discovery, evaluation, and reservation into one place removed the manual coordination that had bottlenecked the sales team. It also gave everyone a shared view across investor demand, acquisitions, and operations.",
+            "Bringing discovery, evaluation, and reservation into one place removed the manual coordination that had bottlenecked the sales team, and cut dependence on customer support by 20%. It also gave everyone a shared view across investor demand, acquisitions, and operations.",
+            "The numbers above compare the 3 to 4 months before the redesign with the 3 months after it shipped. They come from internal reports, Microsoft Clarity session data, and the sales and leadership reporting that also went into Doorvest's investor updates.",
             "The clearest signal was engagement. Before, plenty of people finished onboarding without ever creating an account and drifted off. Once discovery and reservation lived in the product, they had a reason to stay and keep browsing. That shift, a design and product call the Head of Product and I made together and defended to the CEO and CTO, is where the lift in engagement and retention came from.",
           ],
         },
@@ -923,7 +925,7 @@ const ambasdr: CaseStudyContent = {
   outcomes: [
     { value: "0 → 1", label: "A working product built across web, iOS, and Android by a 3-person founding team" },
     { value: "500", label: "Waitlist signups over a few months ahead of launch" },
-    { value: "450+", label: "Research and validation conversations" },
+    { value: "450+", label: "Research and validation conversations, mostly informal chats and messages, a few of them structured interviews" },
   ],
   // Chapter rail derives from the group labels below (Doorvest-style layout).
   blocks: [
@@ -1289,8 +1291,8 @@ const pareto: CaseStudyContent = {
     { label: "Timeline", value: "Mar 2020 – Jun 2022" },
   ],
   outcomes: [
-    { value: "25%", label: "Reduction in task completion time" },
-    { value: "30%", label: "Decrease in user error rates" },
+    { value: "25%", label: "Less time on core analyst tasks: finding data with table filters and exporting tear sheets" },
+    { value: "30%", label: "Fewer user errors on the same tasks" },
     { value: "20%", label: "More new subscriptions over the two years that followed; design was one contributor" },
   ],
   // Chapter rail derives from the group labels below (Doorvest-style layout).
@@ -1481,7 +1483,7 @@ const pareto: CaseStudyContent = {
           kind: "section",
           title: "Impact",
           body: [
-            "Measured in usability testing and product analytics, the redesign cut task-completion time by 25% and error rates by 30%. New subscriptions rose 20% over the two years that followed; design was one contributor there, alongside sales, pricing, and product changes, not the sole cause.",
+            "By the Head of Product's figures, the redesign cut task-completion time by 25% and error rates by 30% on the work analysts did every day: signing in, finding information for a use case by filtering tables, and downloading CSV tear sheets to check the numbers in their other tools. New subscriptions rose 20% over the two years that followed; design was one contributor there, alongside sales, pricing, and product changes, not the sole cause.",
             "Just as important operationally, the design system gave engineering a single, consistent foundation for every release that came after.",
           ],
         },
