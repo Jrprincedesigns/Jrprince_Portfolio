@@ -20,9 +20,12 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
   // The notch is the only place this result appears, and it is visual-only on
   // hover — so it goes in the link's accessible name and the rendered copy is
   // hidden, rather than being announced twice or not at all.
+  // `titleHighlight` is the accented tail of a split title ("Rethinking" +
+  // "Secure File Sharing"), so the accessible name needs both halves.
+  const title = [study.title, study.titleHighlight].filter(Boolean).join(" ");
   const label = outcome
-    ? `${study.title} — view case study. Result: ${outcome.value} ${outcome.label}.`
-    : `${study.title} — view case study`;
+    ? `${title} — view case study. Result: ${outcome.value} ${outcome.label}.`
+    : `${title} — view case study`;
 
   return (
     <Link

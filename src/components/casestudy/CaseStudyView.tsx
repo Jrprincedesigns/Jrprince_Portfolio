@@ -104,10 +104,25 @@ function GroupChild({
 }) {
   if (block.kind === "section") {
     const showHeading = !sameText(block.title, groupLabel);
+    // A kicker is the section's claim, so it takes the heading and the topic
+    // title steps down to an eyebrow above it. Readers skimming headings then
+    // get the argument, not a list of topics.
+    if (block.kicker) {
+      return (
+        <div className={styles.groupSection}>
+          {showHeading && <p className={styles.groupEyebrow}>{block.title}</p>}
+          <h3 className={styles.groupHeading}>{block.kicker}</h3>
+          <div className={styles.sectionCopy}>
+            {block.body.map((p, j) => (
+              <p key={j}>{p}</p>
+            ))}
+          </div>
+        </div>
+      );
+    }
     return (
       <div className={styles.groupSection}>
         {showHeading && <h3 className={styles.groupHeading}>{block.title}</h3>}
-        {block.kicker && <p className={styles.sectionLead}>{block.kicker}</p>}
         <div className={styles.sectionCopy}>
           {block.body.map((p, j) => (
             <p key={j}>{p}</p>
@@ -245,40 +260,23 @@ export default function CaseStudyView({
           )}
         </div>
 
-        {/* With a showcase hero, the project name is the H1 and sits on one row
-            with the meta; the descriptive title drops into the overview row. */}
-        {showcase ? (
-          <div className={styles.identityRow}>
-            <h1 className={styles.identityName}>{study.project}</h1>
-            <div className={styles.metaInline}>
-              {study.meta.map((m) => (
-                <div key={m.label} className={styles.metaInlineItem}>
-                  <div className={styles.metaLabel}>{m.label}</div>
-                  <div className={styles.metaValue}>{m.value}</div>
-                </div>
-              ))}
+        {/* The H1 is the study's claim; the project name sits above it as the
+            eyebrow, so the first thing a skimmer reads is what changed. */}
+        <p className={styles.eyebrow}>{study.eyebrow ?? study.project}</p>
+        <h1 className={styles.title}>{study.title}</h1>
+        <div className={styles.metaGrid}>
+          {study.meta.map((m) => (
+            <div key={m.label} className={styles.metaItem}>
+              <div className={styles.metaLabel}>{m.label}</div>
+              <div className={styles.metaValue}>{m.value}</div>
             </div>
-          </div>
-        ) : (
-          <>
-            <p className={styles.eyebrow}>{study.eyebrow ?? study.project}</p>
-            <h1 className={styles.title}>{study.title}</h1>
-            <div className={styles.metaGrid}>
-              {study.meta.map((m) => (
-                <div key={m.label} className={styles.metaItem}>
-                  <div className={styles.metaLabel}>{m.label}</div>
-                  <div className={styles.metaValue}>{m.value}</div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
+          ))}
+        </div>
 
         {study.lead && (
           <div className={styles.overviewRow}>
             <h2 className={styles.overviewLabel}>Project overview</h2>
             <div className={styles.overviewBody}>
-              {showcase && <p className={styles.overviewTitle}>{study.title}</p>}
               <p className={styles.lead}>{study.lead}</p>
             </div>
           </div>
@@ -286,7 +284,9 @@ export default function CaseStudyView({
 
         {study.outcomes && study.outcomes.length > 0 && (
           <div className={styles.metricsRow}>
-            <h2 className={styles.overviewLabel}>Key metrics</h2>
+            <h2 className={styles.overviewLabel}>
+              {study.outcomesLabel ?? "Key metrics"}
+            </h2>
             <dl className={styles.metricsGrid}>
               {study.outcomes.map((o, i) => (
                 <Reveal
@@ -301,7 +301,6 @@ export default function CaseStudyView({
                     <span className={styles.metricIndex}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className={styles.metricTag}>Impact metrics</span>
                   </dd>
                 </Reveal>
               ))}
@@ -671,7 +670,17 @@ export default function CaseStudyView({
             Let&rsquo;s work together
           </Link>
           <div className={styles.footerBottom}>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <span className={styles.footerLinks}>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener"
+                data-cta="Résumé"
+              >
+                Résumé (PDF)
+              </a>
+            </span>
             <span>
               Designed by {site.name} · {site.location}
             </span>

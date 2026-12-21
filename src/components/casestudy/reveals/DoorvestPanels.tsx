@@ -55,7 +55,7 @@ export default function DoorvestPanels({ caption }: { caption?: string }) {
           >
             <Image
               src={`${B}/panel-statement.png`}
-              alt=""
+              alt="A monthly owner statement for a Doorvest home, with a Download button"
               width={1992}
               height={624}
               quality={95}
@@ -76,11 +76,10 @@ export default function DoorvestPanels({ caption }: { caption?: string }) {
               initial={{ y: 0 }}
               animate={{ y: revealed ? -513 : 0 }}
               transition={reduce ? { duration: 0 } : RISE}
-              aria-hidden="true"
             >
               <Image
                 src={`${B}/panel-app.png`}
-                alt=""
+                alt="The Doorvest owner dashboard on mobile: homes owned, portfolio value, the next scheduled distribution, and each home"
                 width={1572}
                 height={2848}
                 quality={95}

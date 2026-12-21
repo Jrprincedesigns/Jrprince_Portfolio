@@ -412,6 +412,10 @@
 
 /* ============================ Permission matrix ============================ */
 .matrixScroll {
+  /* Positioned so the table's `.srOnly` cell labels (position: absolute) are
+     contained by this scroller. Unpositioned, the labels in off-screen columns
+     escaped it and widened the whole page on phones. */
+  position: relative;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--cs-rule);

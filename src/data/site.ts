@@ -10,7 +10,15 @@ export const site = {
   wordmark: { lead: "LENX", mid: "PRINCE", tail: "DESIGN." },
   shortName: "LENXPRINCE",
   role: "Senior Product Designer",
+  /** Short art line set over the portrait in the scrolling hero. */
   tagline: "Designing Intelligence for Modern Products",
+  /** Plain statement for the first screen: what he does, in his own words
+   *  (the About page headline), and the domains he works in. */
+  positioning:
+    "I design the system first, then the details that make it feel intuitive.",
+  focus: "Fintech · Healthcare · AI · Security · Creator platforms",
+  /** Résumé PDF in /public. */
+  resume: "/Lennox_Prince_Jr_Resume.pdf",
   description:
     "Lennox Prince is a Senior Product Designer and founder in Dallas, TX, " +
     "working across UX, AI, and development in fintech, healthcare, and " +
@@ -24,7 +32,7 @@ export const site = {
     { label: "TikTok", short: "TT", href: "https://www.tiktok.com/@theuxguy_jr" },
   ],
   nav: [
-    { label: "About", href: "/#introduction" },
+    { label: "About", href: "/about" },
     { label: "Case Studies", href: "/#case-studies" },
     { label: "Contact", href: "/#contact" },
   ],

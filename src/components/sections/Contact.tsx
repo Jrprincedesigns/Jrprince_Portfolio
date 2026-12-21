@@ -13,11 +13,38 @@ export default function Contact() {
     <section id="contact" className={styles.section}>
       <div className={styles.row}>
         <p className={styles.label}>Contact</p>
-        <ContactChat
-          greeting={contact.greeting}
-          suggestions={contact.suggestions}
-          socials={site.socials}
-        />
+        <div className={styles.main}>
+          <ContactChat
+            greeting={contact.greeting}
+            suggestions={contact.suggestions}
+            socials={site.socials}
+          />
+          {/* Plain links for people who'd rather not use the chat. */}
+          <ul className={styles.direct} aria-label="Other ways to reach me">
+            <li>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li>
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener"
+                data-cta="Résumé"
+              >
+                Résumé (PDF)
+              </a>
+            </li>
+            {site.socials
+              .filter((s) => s.label === "LinkedIn")
+              .map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -245,7 +245,8 @@ export default function HeroSequence() {
           <p className={styles.splashIdentity}>
             {site.name} — {site.role}
           </p>
-          <p className={styles.splashPositioning}>{site.tagline}</p>
+          <p className={styles.splashPositioning}>{site.positioning}</p>
+          <p className={styles.splashFocus}>{site.focus}</p>
           <p className={styles.splashBadges}>
             <span>{site.location}</span>
             <span className={styles.splashBadgeDot} aria-hidden="true" />

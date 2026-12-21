@@ -54,9 +54,12 @@
   white-space: nowrap;
 }
 
+/* Fills the pill's height so each link is a 44px tap target. */
 .link {
-  display: inline-block;
-  padding: 6px 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
   font-size: var(--step--1);
   font-weight: 400;
   color: rgba(255, 255, 255, 0.9);

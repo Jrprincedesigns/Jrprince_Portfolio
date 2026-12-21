@@ -27,6 +27,7 @@
 }
 
 .client {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -45,6 +46,14 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* Stretch the link over the client's name too, so the tap target is the
+   whole entry (about 50px tall) rather than the 18px URL line. */
+.url::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
 }
 
 .url:hover {
