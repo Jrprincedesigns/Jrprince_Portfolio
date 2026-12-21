@@ -16,7 +16,9 @@ export const site = {
    *  (the About page headline), and the domains he works in. */
   positioning:
     "I design the system first, then the details that make it feel intuitive.",
-  focus: "Fintech · Healthcare · Creator platforms",
+  focus: "Fintech · Healthcare · AI · Security · Creator platforms",
+  /** Résumé PDF in /public. */
+  resume: "/Lennox_Prince_Jr_Resume.pdf",
   description:
     "Lennox Prince is a Senior Product Designer and founder in Dallas, TX, " +
     "working across UX, AI, and development in fintech, healthcare, and " +

@@ -920,6 +920,11 @@
   color: rgba(255, 255, 255, 0.65);
   font-size: 13px;
 }
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
 
 /* =============================================================
    Responsive

@@ -670,7 +670,17 @@ export default function CaseStudyView({
             Let&rsquo;s work together
           </Link>
           <div className={styles.footerBottom}>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <span className={styles.footerLinks}>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener"
+                data-cta="Résumé"
+              >
+                Résumé (PDF)
+              </a>
+            </span>
             <span>
               Designed by {site.name} · {site.location}
             </span>

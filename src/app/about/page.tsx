@@ -86,6 +86,17 @@ export default function AboutPage() {
                   Email
                 </a>
               </li>
+              <li>
+                <a
+                  href={site.resume}
+                  target="_blank"
+                  rel="noopener"
+                  data-cta="Résumé"
+                  className={styles.link}
+                >
+                  Résumé (PDF)
+                </a>
+              </li>
               {site.socials.map((s) => (
                 <li key={s.href}>
                   <Link

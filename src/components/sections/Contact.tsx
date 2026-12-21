@@ -24,6 +24,16 @@ export default function Contact() {
             <li>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
+            <li>
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener"
+                data-cta="Résumé"
+              >
+                Résumé (PDF)
+              </a>
+            </li>
             {site.socials
               .filter((s) => s.label === "LinkedIn")
               .map((s) => (

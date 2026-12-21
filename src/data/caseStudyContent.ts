@@ -187,13 +187,13 @@ const doorvest: CaseStudyContent = {
   meta: [
     { label: "Role", value: "Founding Product Designer" },
     { label: "Industry", value: "Proptech · Fintech · B2C" },
-    { label: "Client", value: "Doorvest" },
+    { label: "Team", value: "Sole designer · ~6 engineers, with ops, sales, contractors & leadership" },
     { label: "Timeline", value: "2021 – 2025" },
   ],
   outcomes: [
     { value: "+13.8%", label: "Visitor → active-investor conversion, post-launch" },
     { value: "+40%", label: "Home reservations vs. the prior funnel" },
-    { value: "~80%", label: "Engagement & retention after marketplace launch" },
+    { value: "~80%", label: "Uptick in visitors staying past 5 minutes (visits used to end around 40 seconds), over the 3 months after the 2022 marketplace launch" },
   ],
   blocks: [
     {
@@ -237,7 +237,7 @@ const doorvest: CaseStudyContent = {
           kind: "section",
           title: "Live user research",
           body: [
-            "Between support threads and session data, how long people stayed and where they dropped off, the frustration was hard to miss. People were missing time-sensitive email alerts, and when they did show up, they were often looking at homes that had nothing to do with what they'd asked for.",
+            "Between investor interviews, usability tests, support threads and session data (how long people stayed and where they dropped off), the frustration was hard to miss. People were missing time-sensitive email alerts, and when they did show up, they were often looking at homes that had nothing to do with what they'd asked for.",
             "The problem wasn't one broken screen. The whole experience was held together by emails, spreadsheets, and sales calls, so people couldn't move on their own. Things stalled at exactly the moment they were starting to feel ready.",
           ],
         },
@@ -379,6 +379,7 @@ const doorvest: CaseStudyContent = {
           body: [
             "People weren't only weighing returns. They were deciding whether to hand a company a life-changing amount of money for a house they'd never set foot in.",
             "Over four years, Doorvest grew from a fragmented, operator-heavy service into a product that carries someone through the whole arc of investing: finding a home, reserving it, managing a portfolio, and the long tail of ownership.",
+            "If I did it again, I'd put more into the mobile experience. The investors who turned out to be our best fit were younger professionals who wanted to make decisions on the move, and sitting down at a computer wasn't always practical for them.",
           ],
         },
         {
@@ -547,6 +548,7 @@ const superfile: CaseStudyContent = {
             "I mapped how payment, identity, and entitlement had to work together before a file could open, and, just as important, every way that could fail. The model carried the states the system actually needed: denied, paying, confirmed, granted, refunded, revoked, expired, mismatched, and attempted-sharing. Each one had an owner and a defined next step, so design and engineering could agree on what was technically impossible versus what we simply chose not to allow.",
             "The interactive map below is that model: the same contract I documented in Figma and Notion for the team. Follow the primary journey, or open any node for what it does, who owns it, and where a policy was still undecided.",
             "Once a transaction was confirmed, the interface itself needed only a small visible change: an indicator that the buyer could now view the file. The screen update was minor. The transition behind it, from requesting access to holding a verified entitlement, was the substantial work.",
+            "That rigor had a cost. Compared with unlocking a file the moment a charge succeeded, it meant more states to design and handle, and more build time.",
           ],
         },
       ],
@@ -713,7 +715,7 @@ const synctera: CaseStudyContent = {
   meta: [
     { label: "Role", value: "Lead Product Designer" },
     { label: "Industry", value: "Fintech · Banking infrastructure" },
-    { label: "Client", value: "Synctera" },
+    { label: "Team", value: "80 people · I owned the design decisions" },
     { label: "Timeline", value: "Oct 2023 – Mar 2024" },
   ],
   outcomes: [
@@ -816,7 +818,7 @@ const synctera: CaseStudyContent = {
           kicker: "Creating a single source of truth without replacing core tools.",
           body: [
             "Investigations used to make analysts bounce between Hawk AI, Onfido, and Dotfile, stitching together identity checks, risk signals, and decisions as they went. I mapped how those tools were actually used, then rebuilt the workflow into one internal experience that kept the whole investigation in a single place.",
-            "Rather than replace those tools, I gave analysts a simple way to open them in context, then come right back to the case to record findings and notes without losing their place. That cut the back-and-forth, removed manual reconciliation, and gave everyone a more reliable picture of each case.",
+            "Replacing those tools was never an option: their security role and the dependencies built on them made them non-negotiable. So I gave analysts a simple way to open them in context, then come right back to the case to record findings and notes without losing their place. That cut the back-and-forth, removed manual reconciliation, and gave everyone a more reliable picture of each case.",
           ],
         },
         {
@@ -920,7 +922,7 @@ const ambasdr: CaseStudyContent = {
   },
   outcomes: [
     { value: "0 → 1", label: "A working product built across web, iOS, and Android by a 3-person founding team" },
-    { value: "500", label: "Waitlist signups ahead of launch" },
+    { value: "500", label: "Waitlist signups over a few months ahead of launch" },
     { value: "450+", label: "Research and validation conversations" },
   ],
   // Chapter rail derives from the group labels below (Doorvest-style layout).
@@ -936,7 +938,7 @@ const ambasdr: CaseStudyContent = {
       kicker: "Modern identity has outgrown the tools built to represent it.",
       body: [
         "A person isn't just a job title, a resume, or a single profile anymore. Someone can be a designer, a founder, a photographer, an investor, and a community builder all at once, and each of those usually lives in a different place.",
-        "LinkedIn favors work history, Instagram a visual identity, TikTok personality, a portfolio a few projects, GitHub code, Calendly your calendar. There was never a shortage of information. The problem was that every platform flattened someone into a narrow slice, and none of them explained how the slices fit together. A designer who's also a founder can't show both without looking unfocused. A founder misses inbound because there's no single place that tells the whole story.",
+        "There was never a shortage of information. The problem was that every platform flattened someone into a narrow slice, and none of them explained how the slices fit together. A designer who's also a founder can't show both without looking unfocused. A founder misses inbound because there's no single place that tells the whole story.",
         "The opportunity was never to replace those platforms. It was to build a layer above them: one place that pulls the fragments together and can actually be talked to. Ambasdr sits between a person and everyone trying to understand them.",
       ],
     },
@@ -944,6 +946,15 @@ const ambasdr: CaseStudyContent = {
       kind: "quote",
       text: "A resume documents what you have done. An Ambasdr explains why it matters.",
     },
+        {
+          kind: "section",
+          title: "From static identity to conversational identity",
+          kicker: "The design problem wasn't a chatbot on a profile. It was an identity system.",
+          body: [
+            "A résumé summarizes, a portfolio displays, a link-in-bio organizes, but each still leaves the visitor to interpret the person manually: open links, read documents, decide what matters. Ambasdr's job was to make an approved version of that information explorable through conversation.",
+            "That meant separating three things cleanly: the structured identity that establishes who someone is, the approved knowledge that gives the AI something real to represent, and the conversation through which a visitor explores it. Keeping those layers distinct is what let one product stay coherent across responsive web, iOS, and Android.",
+          ],
+        },
       ],
     },
     {
@@ -952,8 +963,8 @@ const ambasdr: CaseStudyContent = {
       caption: "The public Ambasdr profile beside the AI conversation interface",
     },
     {
-      kind: "quote",
-      text: "Don't replace the places people already use to represent themselves. Create the layer that explains how those places connect.",
+      kind: "reveal",
+      name: "ambasdr-three-layers",
     },
     {
       kind: "media",
@@ -978,7 +989,6 @@ const ambasdr: CaseStudyContent = {
       kicker: "Direction was shaped through 450+ conversations.",
       body: [
         "The direction came out of conversations with recruiters, creators, professionals, influencers, hiring managers, VCs, beta testers, and waitlist users, not one narrow persona. The same pattern showed up across all of them: people weren't struggling to present information, they were struggling because it was scattered across too many places.",
-        "Plenty of them juggled several resumes, portfolios, and audiences at once. Those sides of a person aren't separate in real life, but the tools made them separate online. People wanted to be understood without shrinking down to a single title.",
       ],
     },
     {
@@ -1021,49 +1031,7 @@ const ambasdr: CaseStudyContent = {
         },
       ],
     },
-    {
-      kind: "cards",
-      label: "Product principles",
-      items: [
-        {
-          title: "Representation over generation",
-          body: "The AI shouldn't make up a plausible answer. It should represent the real person behind the profile, and admit when it doesn't know.",
-        },
-        {
-          title: "Context is more valuable than content",
-          body: "A file shows what someone did. It rarely shows what mattered. That's why the product grew from uploading files into teaching the AI what they mean.",
-        },
-        {
-          title: "Conversation is discovery",
-          body: "People get to know each other by asking questions. So Ambasdr makes discovery happen through conversation, rather than asking a visitor to scroll and interpret a static page.",
-        },
-        {
-          title: "Users remain the source of truth",
-          body: "The model never owns the user's identity. The owner defines what's accurate, what matters, the tone, and what's public.",
-        },
       ],
-    },
-      ],
-    },
-    {
-      kind: "group",
-      label: "The product model",
-      id: "the-product-model",
-      blocks: [
-        {
-          kind: "section",
-          title: "From static identity to conversational identity",
-          kicker: "The design problem wasn't a chatbot on a profile. It was an identity system.",
-          body: [
-            "A résumé summarizes, a portfolio displays, a link-in-bio organizes, but each still leaves the visitor to interpret the person manually: open links, read documents, decide what matters. Ambasdr's job was to make an approved version of that information explorable through conversation.",
-            "That meant separating three things cleanly: the structured identity that establishes who someone is, the approved knowledge that gives the AI something real to represent, and the conversation through which a visitor explores it. Keeping those layers distinct is what let one product stay coherent across responsive web, iOS, and Android.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "reveal",
-      name: "ambasdr-three-layers",
     },
     {
       kind: "group",
@@ -1077,7 +1045,6 @@ const ambasdr: CaseStudyContent = {
       body: [
         "Most AI interfaces just answer prompts. Ambasdr had a touchier job: it was speaking for a real person, which raised the stakes on trust. Visitors had to trust the answers were useful. Owners had to trust the AI wasn't putting words in their mouth. And the product had to make clear the person always had the final say.",
         "Every major feature traces back to four questions: Can the AI represent me accurately? Can I control what it knows? Can visitors trust the answers? Can I keep improving how I come across?",
-        "The hardest part was never model selection. It was defining what the system should know and how it should ground an answer: ingest the identity, résumé, portfolio, files, and links; keep that source material attached to the right person; separate public from private; then answer from the owner's actual material, surfacing the supporting file, link, or highlight, rather than from generic model knowledge. I treated prompts, identity fields, content structure, retrieval surfaces, and response behavior as one product architecture, and directed the implementation through that spec.",
       ],
     },
         {
@@ -1088,21 +1055,9 @@ const ambasdr: CaseStudyContent = {
             { label: "Public identity ≠ conversational identity", text: "The interface shows the chosen username (@jrprince); the AI refers to the person by full name or company inside an answer (“Lennox Prince specializes in…”). A small interface rule with broad reach: it touches data modeling, components, profile rendering, and AI context." },
             { label: "Answer from the user's material, or not at all", text: "Responses had to draw on the owner's approved source material and surface the supporting file, link, or highlight, not generic model knowledge. Grounding, not fluency, was the bar." },
             { label: "Admit uncertainty, gracefully", text: "In most AI products, an unanswered question feels like failure. For Ambasdr, a wrong answer was much worse. When it doesn't know, it says so, and nudges the owner to fill the gap, and empty states teach a visitor what the AI knows instead of dead-ending." },
-            { label: "Every file needs context", text: "Uploading isn't where the intelligence happens. One project might show leadership, taste, technical depth, or community pull; without context the AI summarizes a file without grasping what it means. So each resource carries a label, an intent, and a link to the person's identity." },
             { label: "Mobile is the authoring tool", text: "Managing your Ambasdr should be as quick as sending a text. Mobile stopped being a companion app and became the fastest place to update information, manage resources, and tune how the AI represents you." },
           ],
         },
-      ],
-    },
-    {
-      kind: "reveal",
-      name: "ambasdr-trust-model",
-    },
-    {
-      kind: "group",
-      label: "How the AI learns & improves",
-      id: "how-the-ai-learns",
-      blocks: [
         {
           kind: "section",
           title: "Teaching instead of uploading",
@@ -1114,23 +1069,18 @@ const ambasdr: CaseStudyContent = {
         },
         {
           kind: "section",
-          title: "A living knowledge system",
-          kicker: "Not a static page, but a system that improves the more it's used.",
-          body: [
-            "The toughest problem was working out how all these documents relate, and how each should shape the AI behind the scenes. Ambasdr ties together profile data, files, links, resource context, instructions, tone, visitor questions, AI responses, conversation summaries, and signals about what's missing.",
-            "A visitor asks a question. The AI answers if it has enough to go on. If it doesn't, that gap becomes feedback. The owner adds context, uploads a resource, or updates instructions, and the profile gets better the more it's used.",
-          ],
-        },
-        {
-          kind: "section",
           title: "Conversation intelligence",
           kicker: "Visitor questions became product feedback.",
           body: [
-            "Those conversations are designed to run both ways. The most important product evolution was realizing conversations weren't only a visitor experience; they were owner intelligence. When visitors ask questions, they reveal what people want to know.",
+            "A visitor asks a question. The AI answers if it has enough to go on. If it doesn't, that gap becomes feedback. The owner adds context, uploads a resource, or updates instructions, and the profile gets better the more it's used.",
             "The same question asked repeatedly becomes a signal. A question the AI can't answer becomes a knowledge gap. Questions about collaboration, booking, hiring, press, or pricing become intent. Designed this way, the profile can tell its owner how they're being perceived and what context their audience needs most, a capability the model supports, not yet a loop proven at scale.",
           ],
         },
       ],
+    },
+    {
+      kind: "reveal",
+      name: "ambasdr-trust-model",
     },
     {
       kind: "reveal",
@@ -1167,16 +1117,6 @@ const ambasdr: CaseStudyContent = {
             "Chat couldn't become the entire product, though. Four modes (Chat, Highlights, Files, and Links) each serve a different visitor, and all four stay inside the same profile: selecting Files or Links switches the content beneath the tabs rather than throwing the visitor into an unrelated page.",
           ],
         },
-        {
-          kind: "cards",
-          label: "One profile, four ways to explore it",
-          items: [
-            { title: "Chat", body: "For visitors who arrive with a specific question." },
-            { title: "Highlights", body: "A curated overview of the person's most important work." },
-            { title: "Files", body: "Concrete artifacts: résumés, case studies, documents." },
-            { title: "Links", body: "Onward to external destinations, with context around them." },
-          ],
-        },
       ],
     },
     {
@@ -1211,8 +1151,6 @@ const ambasdr: CaseStudyContent = {
           title: "Refinement decisions",
           rows: [
             { label: "Repair navigation, don't add routes", text: "Links and Files switched the content beneath the tabs while preserving the visitor's profile context, a fix to existing navigation, not a new page." },
-            { label: "Decode filenames in the presentation layer", text: "Uploads showing “Lennox%20Prince%20Jr%20Resume” were rendered as “Lennox Prince Jr Resume” without touching storage keys or URLs, so infrastructure details stay out of the interface." },
-            { label: "Compact success, prominent action", text: "An oversized “Profile up to date” banner shrank to a quiet check; a large card is reserved for something the user must actually address." },
             { label: "Reuse the approved subscription & card system", text: "The Pro card and account status were brought back into parity with the approved components instead of duplicated, and stopped selling a plan the user already owned." },
           ],
         },
@@ -1235,14 +1173,6 @@ const ambasdr: CaseStudyContent = {
             "The most important strategic call was how to describe the product. Framed as an AI business card, Ambasdr competes with NFC-card and link apps. Framed as an AI identity and knowledge layer that turns a static profile into an interactive representation of a person, it becomes infrastructure, a partner to distribution platforms rather than a competitor, with several routes to market.",
             "Pricing followed the same logic. The product had to stay accessible for individuals while being valuable enough for creators, professionals, and founders building a serious personal brand. We explored Free, Pro, and Premium tiers with a trial, so people could experience being represented before paying for depth.",
             "The architecture call mattered as much as the price: keep plan management primarily on the web to sidestep App Store and Play Store payment cuts. Where money changed hands shaped where parts of the product could live.",
-          ],
-        },
-        {
-          kind: "cards",
-          label: "What shaped the model",
-          items: [
-            { title: "Accessible, but valuable", body: "Free enough for individuals to be represented; valuable enough for people building a serious brand." },
-            { title: "Free, Pro, Premium + trial", body: "Three tiers with a trial, so value came before payment, not the other way around." },
           ],
         },
       ],
@@ -1274,7 +1204,7 @@ const ambasdr: CaseStudyContent = {
       kicker: "From product design into founder-level product ownership.",
       body: [
         "As a co-founder on a three-person team, I became the connective layer between the business idea, the product experience, and the team's ability to ship, carrying work usually split across a product, design, and technology lead. Engineering was a shared, founding-team effort; my lane was the product model, the AI's behavior spec, and cross-platform UX, which I drove into implementation through detailed technical and design specs and by auditing what already existed before proposing anything new, while sharing strategy, pricing, and go-to-market with my co-founders.",
-        "The defining founder skill wasn't producing more screens. It was repeatedly reducing ambiguity so design, engineering, and business decisions could move in the same direction, and, often, deciding what not to build. The clearest example was voice: users liked it, but a structured profile proved more useful day to day, so we pulled voice back from a core interaction to an enhancement instead of building the product around it.",
+        "The defining founder skill wasn't producing more screens. It was repeatedly reducing ambiguity so design, engineering, and business decisions could move in the same direction, and, often, deciding what not to build.",
       ],
     },
       ],
@@ -1290,14 +1220,13 @@ const ambasdr: CaseStudyContent = {
       kicker: "Approaching launch with a validated waitlist and a product still evolving.",
       body: [
         "After about a year, Ambasdr grew from an early hiring hypothesis into a broader platform for professional and creative representation: 500 on the waitlist, around 20 beta users, 450+ research conversations, 15 onboarding iterations, a test community of 50 to 100 people, and a product spanning web, iOS, and Android.",
-        "The direction is sharper now. Ambasdr isn't about making another profile. It's about giving people a living representation of who they are, what they do, and why it matters.",
       ],
     },
         {
           kind: "cards",
           label: "The honest read",
           items: [
-            { title: "What's real", body: "A coherent product model and a working cross-platform experience, with early demand: 500 waitlist, 450+ research conversations, ~20 beta users, and 15 onboarding iterations." },
+            { title: "What's real", body: "A coherent product model and a working cross-platform experience, with early demand. Beta users have shared their Ambasdr and used its analytics and profile feedback to update their social profiles and résumés." },
             { title: "What isn't proven yet", body: "Conversion, retention, paid uptake, response accuracy, and partnership adoption. The record doesn't establish those numbers, so this study doesn't claim them." },
             { title: "What we'd measure next", body: "A visitor funnel (viewed → question → answer → supporting action → return), an owner funnel (created → published → first conversation → retained), and AI quality (source coverage, unsupported-answer rate, latency)." },
           ],
@@ -1356,7 +1285,7 @@ const pareto: CaseStudyContent = {
   meta: [
     { label: "Role", value: "Lead UX Designer" },
     { label: "Industry", value: "Healthcare analytics · Enterprise" },
-    { label: "Client", value: "Pareto Intelligence" },
+    { label: "Team", value: "90 people · reported to the Head of Product" },
     { label: "Timeline", value: "Mar 2020 – Jun 2022" },
   ],
   outcomes: [
@@ -1475,6 +1404,7 @@ const pareto: CaseStudyContent = {
           kicker: "From cluttered screens to intuitive analytics.",
           body: [
             "I redesigned several of the key dashboards so scattered data turned into something people could act on. They didn't just look better. They were measurably faster to use, easier to read, and closer to how analysts actually think, which led to sharper decisions.",
+            "Just as deliberately, I left Tableau's styling behind, along with the visualizations that made simple information hard to find.",
           ],
         },
         {
