@@ -45,6 +45,26 @@ export type CaseBlock = (
       id?: string;
     }
   | {
+      /**
+       * One product decision, in the shape reviewers look for: what constrained
+       * it, the option turned down, the option chosen, and what it cost. Blocks
+       * are numbered in page order. Leave `tradeoff` out until the cost is
+       * known; the block shows three cells rather than a guessed fourth.
+       */
+      kind: "decision";
+      id?: string;
+      /** Short topic eyebrow, shown after the number. */
+      topic: string;
+      /** The decision stated as a claim. */
+      title: string;
+      constraint: string;
+      notTaken: string;
+      chosen: string;
+      tradeoff?: string;
+      /** Follow-on paragraphs under the grid. */
+      body?: string[];
+    }
+  | {
       kind: "evolution";
       label?: string;
       beforeLabel?: string;
@@ -258,18 +278,16 @@ const doorvest: CaseStudyContent = {
           kicker: "People weren't all using Doorvest the same way.",
           body: [
             "Newer investors needed education and reassurance before they'd act. Experienced investors wanted the opposite: fast access to the numbers and sharper filters so they could move quickly.",
-            "That split changed how I approached the work. One linear funnel was never going to fit both. The product had to flex to how confident and how decisive each person was in the moment.",
           ],
         },
         {
-          kind: "decisionLog",
+          kind: "decision",
           id: "one-funnel",
-          title: "One funnel was never going to fit both",
-          rows: [
-            { label: "New investors", text: "Needed education and reassurance before they would act." },
-            { label: "Experienced investors", text: "Wanted the opposite: fast access to the numbers, and sharper filters so they could move quickly." },
-            { label: "The call", text: "The product flexes to how confident and how decisive someone is in the moment, rather than walking everyone through one fixed sequence." },
-          ],
+          topic: "Investor journeys",
+          title: "One funnel was never going to fit both.",
+          constraint: "Two groups with opposite needs had to use the same product.",
+          notTaken: "One linear funnel that walks every investor through the same fixed sequence.",
+          chosen: "A product that flexes to how confident and how decisive each person is in the moment.",
         },
         {
           kind: "quote",
@@ -292,28 +310,31 @@ const doorvest: CaseStudyContent = {
       media: { src: "/img/cases/doorvest/features-phone.png", w: 912, h: 1584, alt: "The Doorvest portfolios experience on mobile" },
       blocks: [
         {
-          kind: "section",
-          title: "Marketplace intelligence & behavioral modeling",
-          kicker: "We made immediate marketplace access the default.",
+          kind: "decision",
+          topic: "Marketplace intelligence & behavioral modeling",
+          title: "We made immediate marketplace access the default.",
+          constraint: "Investors were missing time-sensitive email alerts, and the homes that did reach them often had nothing to do with what they'd asked for.",
+          notTaken: "Keep the timed email property drops. The cadence manufactured pressure while giving people almost nothing to actually look at.",
+          chosen: "Move discovery and reservation straight into the product, so investors could browse and compare homes at their own pace instead of waiting for the next email.",
           body: [
-            "The original experience relied on timed email property drops. The cadence manufactured pressure while giving people almost nothing to actually look at. I moved discovery and reservation straight into the product, so investors could browse and compare homes at their own pace instead of waiting for the next email.",
             "Each listing put everything in one place: photos, financial projections, neighborhood data, and a clear Reserve Home button. I focused the marketplace on the moments where money was on the line and cut the delays that had been quietly killing conversion.",
+          ],
+        },
+        {
+          kind: "decision",
+          topic: "“Doormatch” preference matching",
+          title: "I argued against a standalone swipe experience.",
+          constraint: "Learn what each investor wanted without a preferences form, and without pulling them out of the browsing flow.",
+          notTaken: "A separate swipe app. It would have rewarded novelty over real decisions and pulled people away from the actual investment.",
+          chosen: "Like and Dislike buttons on each property card, borrowing the familiarity of swiping. Each like recorded the home's location, price and type, and fed Doormatch, which surfaced homes likely to fit each person's criteria.",
+          tradeoff: "Less attention on a dedicated mobile interaction. In return we didn't have to build swiping at all, and people could compare several homes at once instead of seeing them one at a time.",
+          body: [
+            "Doormatch narrowed the field for each person over time, without anyone filling out a form. It personalized the marketplace and gave the sales team a read on what each person wanted, without the constant back-and-forth.",
           ],
         },
         {
           kind: "quote",
           text: "Doormatch helped people find a “yes” faster. An internal analysis showed a noticeable uptick in Letters of Intent after it launched. Even when someone didn't buy right away, they browsed more once the options felt tailored to them.",
-        },
-        {
-          kind: "section",
-          title: "“Doormatch” preference matching",
-          kicker: "I argued against a standalone swipe experience.",
-          body: [
-            "Instead of a separate swipe app, I put Like and Dislike buttons on each property card. It borrowed the familiarity of swiping without pulling people out of the browsing flow. When someone liked a home, we recorded its attributes: location, price, home type, and so on.",
-            "A swipe app would have rewarded novelty over real decisions and pulled people away from the actual investment. Those signals fed Doormatch, which surfaced homes likely to fit each person's criteria. It narrowed the field for them over time, without anyone filling out a preferences form.",
-            "It personalized the marketplace and gave the sales team a read on what each person wanted, without the constant back-and-forth.",
-            "The trade-off was mobile. Passing on a swipe app meant less attention on a dedicated mobile interaction. In return we didn't have to build swiping at all, and people could compare several homes at once instead of seeing them one at a time.",
-          ],
         },
         {
           kind: "section",
@@ -520,7 +541,18 @@ const superfile: CaseStudyContent = {
           kicker: "The CEO wanted access to feel instant. The work was making it instant without letting the charge become the authority.",
           body: [
             "The push to monetize came straight from leadership, and the CEO wanted access to feel immediate: pay, and the file opens. Anything slower would make the purchase feel broken. That constraint didn't loosen security. It just meant the buyer could never be the one left waiting.",
-            "So we used Stripe for payments instead of building our own, and the real work wasn't dropping in a checkout form. It was deciding what a successful charge was allowed to mean. The obvious version, unlocking the instant the charge succeeds, was the one we rejected: a charge can succeed and still be wrong, from fraud to a mismatched recipient to a refund seconds later. Access was released only after the payment was confirmed and matched to the right file and the right recipient. To the buyer it still felt immediate; underneath, Superfile, not Stripe, stayed the authority over access.",
+            "So we used Stripe for payments instead of building our own, and the real work wasn't dropping in a checkout form. It was deciding what a successful charge was allowed to mean.",
+          ],
+        },
+        {
+          kind: "decision",
+          topic: "Unlocking a paid file",
+          title: "A successful charge alone never unlocked the file.",
+          constraint: "Access had to feel instant to the buyer, without loosening security.",
+          notTaken: "Unlock the file the instant the Stripe charge succeeds. A charge can succeed and still be wrong, from fraud to a mismatched recipient to a refund seconds later.",
+          chosen: "Release access only after the payment is confirmed and matched to the right file and the right recipient. To the buyer it still felt immediate; underneath, Superfile, not Stripe, stayed the authority over access.",
+          tradeoff: "More states to design and handle, and more build time, than unlocking the file the moment a charge succeeded.",
+          body: [
             "I led how Stripe's events connected to Superfile's entitlement model, in both design and implementation. The map became a shared contract between design and engineering: it drew who owned what, and separated the states that were technically impossible from the ones we simply chose not to allow.",
           ],
         },
@@ -550,7 +582,6 @@ const superfile: CaseStudyContent = {
             "I mapped how payment, identity, and entitlement had to work together before a file could open, and, just as important, every way that could fail. The model carried the states the system actually needed: denied, paying, confirmed, granted, refunded, revoked, expired, mismatched, and attempted-sharing. Each one had an owner and a defined next step, so design and engineering could agree on what was technically impossible versus what we simply chose not to allow.",
             "The interactive map below is that model: the same contract I documented in Figma and Notion for the team. Follow the primary journey, or open any node for what it does, who owns it, and where a policy was still undecided.",
             "Once a transaction was confirmed, the interface itself needed only a small visible change: an indicator that the buyer could now view the file. The screen update was minor. The transition behind it, from requesting access to holding a verified entitlement, was the substantial work.",
-            "That rigor had a cost. Compared with unlocking a file the moment a charge succeeded, it meant more states to design and handle, and more build time.",
           ],
         },
       ],
@@ -581,11 +612,12 @@ const superfile: CaseStudyContent = {
           ],
         },
         {
-          kind: "section",
-          title: "Keeping one payment model across macOS and web",
-          body: [
-            "One big call was whether to build separate payment logic for macOS and web. Going fully native on each was tempting, but over time the two would drift apart in how they handled payments, webhooks, and security. I proposed embedding a lightweight web view inside the macOS app so both platforms ran the same Stripe flow and the same backend logic, leaving fewer places for bugs or security gaps to creep in.",
-          ],
+          kind: "decision",
+          topic: "Keeping one payment model across macOS and web",
+          title: "I proposed one payment flow for macOS and web, not two.",
+          constraint: "Superfile took payments in a macOS app and on the web.",
+          notTaken: "Separate, fully native payment logic on each platform. Tempting, but over time the two would drift apart in how they handled payments, webhooks, and security.",
+          chosen: "A lightweight web view inside the macOS app, so both platforms ran the same Stripe flow and the same backend logic, leaving fewer places for bugs or security gaps to creep in.",
         },
       ],
     },
@@ -815,22 +847,23 @@ const synctera: CaseStudyContent = {
       id: "the-system",
       blocks: [
         {
-          kind: "section",
-          title: "Consolidate Fragmented Tooling",
-          kicker: "Creating a single source of truth without replacing core tools.",
+          kind: "decision",
+          topic: "Consolidate fragmented tooling",
+          title: "One source of truth, without replacing the core tools.",
+          constraint: "Investigations made analysts bounce between Hawk AI, Onfido, and Dotfile, stitching together identity checks, risk signals, and decisions as they went. The team was trained on those tools and wary of a new way of working.",
+          notTaken: "Replace the three tools. That was never an option: their security role and the dependencies built on them made them non-negotiable.",
+          chosen: "One internal experience that keeps the whole investigation in a single place. Analysts open each tool in context, then come right back to the case to record findings and notes without losing their place.",
           body: [
-            "Investigations used to make analysts bounce between Hawk AI, Onfido, and Dotfile, stitching together identity checks, risk signals, and decisions as they went. I mapped how those tools were actually used, then rebuilt the workflow into one internal experience that kept the whole investigation in a single place.",
-            "Replacing those tools was never an option: their security role and the dependencies built on them made them non-negotiable. So I gave analysts a simple way to open them in context, then come right back to the case to record findings and notes without losing their place. That cut the back-and-forth, removed manual reconciliation, and gave everyone a more reliable picture of each case.",
+            "I mapped how those tools were actually used before rebuilding the workflow. The result cut the back-and-forth, removed manual reconciliation, and gave everyone a more reliable picture of each case.",
           ],
         },
         {
-          kind: "section",
-          title: "Reduced Coordination Noise",
-          kicker: "Analysts needed to stay informed without being interrupted constantly.",
-          body: [
-            "Instead of broadcasting every notification, alerts only fired on a clear signal, like a mention or a case someone was actively watching.",
-            "For teams that lived in Slack, case notifications flowed into shared channels, pulling coordination back to the record without pulling people out of their work.",
-          ],
+          kind: "decision",
+          topic: "Reduced coordination noise",
+          title: "Analysts needed to stay informed without being interrupted constantly.",
+          constraint: "Blocked cases were being sorted out over Slack, email, or a phone call, and none of it made it back into the record.",
+          notTaken: "Broadcast every notification.",
+          chosen: "Alerts fire only on a clear signal, like a mention or a case someone is actively watching. For teams that lived in Slack, case notifications flowed into shared channels, pulling coordination back to the record without pulling people out of their work.",
         },
         {
           kind: "section",
@@ -1027,12 +1060,16 @@ const ambasdr: CaseStudyContent = {
           title: "File upload → AI teaching",
           body: "Files without context make for a shallow picture. Onboarding turned into a place where users explain why each resource matters.",
         },
-        {
-          title: "Voice as core → voice as enhancement",
-          body: "People were into voice, but a structured profile was more useful day to day. Voice became a way to show personality, not the whole interaction.",
-        },
       ],
     },
+        {
+          kind: "decision",
+          topic: "Voice",
+          title: "Voice became an enhancement, not the core interaction.",
+          constraint: "People were into voice, but a structured profile was more useful to them day to day.",
+          notTaken: "Voice as the core interaction.",
+          chosen: "A structured profile, with voice as a way to show personality.",
+        },
       ],
     },
     {
@@ -1050,13 +1087,20 @@ const ambasdr: CaseStudyContent = {
       ],
     },
         {
-          kind: "decisionLog",
+          kind: "decision",
           id: "designing-decisions",
-          title: "Key decisions",
+          topic: "Grounding",
+          title: "Answer from the user's material, or not at all.",
+          constraint: "Ambasdr speaks for a real person. Owners had to trust it wasn't putting words in their mouth, and a wrong answer was much worse than no answer.",
+          notTaken: "Fluent answers that fall back on generic model knowledge when the owner's material runs out.",
+          chosen: "Responses draw on the owner's approved source material and surface the supporting file, link, or highlight. When the AI doesn't know, it says so and nudges the owner to fill the gap.",
+          tradeoff: "More questions go unanswered, which in most AI products feels like failure. Empty states soften it by teaching a visitor what the AI does know instead of dead-ending.",
+        },
+        {
+          kind: "decisionLog",
+          title: "Two smaller rules with broad reach",
           rows: [
             { label: "Public identity ≠ conversational identity", text: "The interface shows the chosen username (@jrprince); the AI refers to the person by full name or company inside an answer (“Lennox Prince specializes in…”). A small interface rule with broad reach: it touches data modeling, components, profile rendering, and AI context." },
-            { label: "Answer from the user's material, or not at all", text: "Responses had to draw on the owner's approved source material and surface the supporting file, link, or highlight, not generic model knowledge. Grounding, not fluency, was the bar." },
-            { label: "Admit uncertainty, gracefully", text: "In most AI products, an unanswered question feels like failure. For Ambasdr, a wrong answer was much worse. When it doesn't know, it says so, and nudges the owner to fill the gap, and empty states teach a visitor what the AI knows instead of dead-ending." },
             { label: "Mobile is the authoring tool", text: "Managing your Ambasdr should be as quick as sending a text. Mobile stopped being a companion app and became the fastest place to update information, manage resources, and tune how the AI represents you." },
           ],
         },
@@ -1406,7 +1450,6 @@ const pareto: CaseStudyContent = {
           kicker: "From cluttered screens to intuitive analytics.",
           body: [
             "I redesigned several of the key dashboards so scattered data turned into something people could act on. They didn't just look better. They were measurably faster to use, easier to read, and closer to how analysts actually think, which led to sharper decisions.",
-            "Just as deliberately, I left Tableau's styling behind, along with the visualizations that made simple information hard to find.",
           ],
         },
         {
@@ -1456,9 +1499,17 @@ const pareto: CaseStudyContent = {
           title: "The migration reality",
           kicker: "Moving to Looker was less a redesign than a careful transplant.",
           body: [
-            "I led the vision for moving dozens of Tableau dashboards into Looker: rebuilding the visuals with consistent logic, clearer drill paths, shared charting rules, better comparison views, and stronger performance under load.",
-            "Two things made this harder than a visual refresh. Legacy data didn't map cleanly from Tableau to Looker, so reaching parity took careful reconciliation before anything could be made better. And analysts fluent in the old dashboards had to adopt new patterns, so the work had to earn trust, not just ship. The design system and prototype testing carried much of that weight, keeping the transition legible and giving people something concrete to react to before it went live.",
+            "I led the vision for moving dozens of Tableau dashboards into Looker. Legacy data didn't map cleanly from one to the other, so reaching parity took careful reconciliation before anything could be made better.",
           ],
+        },
+        {
+          kind: "decision",
+          topic: "Tableau to Looker",
+          title: "I left Tableau's styling behind instead of porting it.",
+          constraint: "Dozens of dashboards had to move to Looker, for analysts who were fluent in the old ones.",
+          notTaken: "Carry the dashboards across as they were, with Tableau's styling and the visualizations that made simple information hard to find.",
+          chosen: "Rebuild the visuals with consistent logic, clearer drill paths, shared charting rules, better comparison views, and stronger performance under load.",
+          tradeoff: "Analysts had to adopt new patterns, so the work had to earn trust, not just ship. The design system and prototype testing carried much of that weight, keeping the transition legible and giving people something concrete to react to before it went live.",
         },
       ],
     },

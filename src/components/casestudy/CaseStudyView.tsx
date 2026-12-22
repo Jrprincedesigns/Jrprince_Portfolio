@@ -92,16 +92,76 @@ function Figure({ img }: { img: CaseImage }) {
   );
 }
 
+type DecisionBlockData = Extract<CaseBlock, { kind: "decision" }>;
+
+/** Decision blocks are numbered in page order, including those inside groups. */
+function numberDecisions(blocks: CaseBlock[]): Map<CaseBlock, number> {
+  const numbers = new Map<CaseBlock, number>();
+  const walk = (list: CaseBlock[]) => {
+    for (const b of list) {
+      if (b.kind === "decision") numbers.set(b, numbers.size + 1);
+      else if (b.kind === "group") walk(b.blocks);
+    }
+  };
+  walk(blocks);
+  return numbers;
+}
+
+/** Constraint, option not taken, option chosen and trade-off, as one panel.
+ *  The chosen cell is marked with the study's accent so it reads first. */
+function Decision({ block, n }: { block: DecisionBlockData; n: number }) {
+  return (
+    <div className={styles.decisionInner} id={block.id}>
+      <span className={styles.decisionTag}>
+        Decision {String(n).padStart(2, "0")} · {block.topic}
+      </span>
+      <h3 className={styles.decisionTitle}>{block.title}</h3>
+      <dl className={styles.decisionGrid}>
+        <div className={`${styles.decisionCell} ${styles.decisionWide}`}>
+          <dt className={styles.decisionCellLabel}>Constraint</dt>
+          <dd className={styles.decisionCellText}>{block.constraint}</dd>
+        </div>
+        <div className={styles.decisionCell}>
+          <dt className={styles.decisionCellLabel}>Not taken</dt>
+          <dd className={styles.decisionCellText}>{block.notTaken}</dd>
+        </div>
+        <div className={`${styles.decisionCell} ${styles.decisionChosen}`}>
+          <dt className={styles.decisionCellLabel}>Chosen</dt>
+          <dd className={styles.decisionCellText}>{block.chosen}</dd>
+        </div>
+        {block.tradeoff && (
+          <div className={`${styles.decisionCell} ${styles.decisionWide}`}>
+            <dt className={styles.decisionCellLabel}>Trade-off</dt>
+            <dd className={styles.decisionCellText}>{block.tradeoff}</dd>
+          </div>
+        )}
+      </dl>
+      {block.body && (
+        <div className={`${styles.sectionCopy} ${styles.decisionBody}`}>
+          {block.body.map((p, j) => (
+            <p key={j}>{p}</p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** The inner blocks of a group (section / cards / quote / decisionLog), rendered
  *  compact: no width container or reveal of their own — the group provides both,
  *  and its right column is already the reading measure. */
 function GroupChild({
   block,
   groupLabel,
+  decisionNo,
 }: {
   block: CaseBlock;
   groupLabel: string;
+  decisionNo: Map<CaseBlock, number>;
 }) {
+  if (block.kind === "decision") {
+    return <Decision block={block} n={decisionNo.get(block) ?? 0} />;
+  }
   if (block.kind === "section") {
     const showHeading = !sameText(block.title, groupLabel);
     // A kicker is the section's claim, so it takes the heading and the topic
@@ -209,6 +269,7 @@ export default function CaseStudyView({
           .map((b) => ({ id: sectionId(b), label: b.title })));
 
   const dark = study.theme === "dark";
+  const decisionNo = numberDecisions(study.blocks);
 
   return (
     <article
@@ -373,7 +434,12 @@ export default function CaseStudyView({
               </div>
               <div className={styles.groupContent}>
                 {block.blocks.map((b, j) => (
-                  <GroupChild key={j} block={b} groupLabel={block.label} />
+                  <GroupChild
+                    key={j}
+                    block={b}
+                    groupLabel={block.label}
+                    decisionNo={decisionNo}
+                  />
                 ))}
               </div>
             </Reveal>
@@ -528,6 +594,13 @@ export default function CaseStudyView({
                   ))}
                 </dl>
               </div>
+            </Reveal>
+          );
+        }
+        if (block.kind === "decision") {
+          return (
+            <Reveal as="section" className={`${styles.block} ${widthOf(block, styles.reading)}`} key={i} amount={0.15}>
+              <Decision block={block} n={decisionNo.get(block) ?? 0} />
             </Reveal>
           );
         }

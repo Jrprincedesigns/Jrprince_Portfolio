@@ -601,6 +601,59 @@
   line-height: 1.5;
 }
 
+/* Decision block: the same panel, with a constraint / not taken / chosen /
+   trade-off grid. Hairline gaps draw the rules between cells. */
+.decisionGrid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--cs-rule);
+  border: 1px solid var(--cs-rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.decisionCell {
+  background: var(--cs-card);
+  padding: clamp(14px, 1.6vw, 20px);
+}
+.decisionWide {
+  grid-column: 1 / -1;
+}
+.decisionChosen {
+  background: color-mix(in srgb, var(--cs-accent) 9%, var(--cs-card));
+  box-shadow: inset 3px 0 0 var(--cs-accent);
+}
+.decisionCellLabel {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
+.decisionChosen .decisionCellLabel {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+.decisionCellText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.decisionBody {
+  margin-top: clamp(18px, 2.4vw, 26px);
+}
+/* Stack the cells when the panel itself is narrow (inside a group's right
+   column on a mid-width window), not only on small screens. */
+.decisionInner {
+  container-type: inline-size;
+}
+@container (max-width: 560px) {
+  .decisionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* =============================================================
    Evolution / before-after (medium)
    ============================================================= */
