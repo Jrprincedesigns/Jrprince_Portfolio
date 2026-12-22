@@ -1,0 +1,52 @@
+.footer {
+  background: #ffffff;
+  color: #111;
+  padding: 0 0 7rem;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 0;
+  border-top: 1px solid #ececec;
+  font-size: 0.8125rem;
+}
+
+.line {
+  color: #444;
+}
+
+.copy {
+  margin-top: 0.5rem;
+  color: #888;
+}
+
+.label {
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+.follow ul {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.follow a {
+  color: #111;
+  text-decoration: none;
+}
+
+.follow a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+  .inner {
+    flex-direction: column;
+  }
+}

@@ -44,6 +44,47 @@ export const introduction = {
     "everyone involved.",
 };
 
+/* ---------------------------------------------------------------- About --- */
+/**
+ * Home "About me" block. The full bio is Lennox's own (the /about page text and
+ * the introduction above); the TL;DR only restates facts from that bio and
+ * from site.ts.
+ */
+export const about = {
+  headline:
+    "I design the system first, then the details that make it feel intuitive.",
+  bio: [
+    "I'm a senior product designer and founder based in Dallas. I work across " +
+      "UX, AI, and development, which usually means designing the logic " +
+      "underneath a product as much as the screens on top of it.",
+    "Growing up in New York taught me to appreciate different cultures, " +
+      "perspectives, and the stories people carry with them. Moving across the " +
+      "country taught me to embrace those differences rather than assume them " +
+      "away. That mindset shapes every product I design.",
+    "My experience spans fintech, healthcare, and platforms for creators. " +
+      "I've designed tools for investigating fraud, helped people navigate real " +
+      "estate investing, and now work on making Fidelity Charitable's donor " +
+      "platform configurable for financial firms.",
+    "As co-founder of Ambasdr, I design and develop a mobile app that lets " +
+      "people have a conversation with someone's professional experience. " +
+      "Working directly with AI, from shaping the interactions to implementing " +
+      "the product, has expanded how I think about design and what I can bring " +
+      "to life.",
+    "The fit of an outfit, the balance of colors, the way light falls on " +
+      "someone's face: those things get my attention. Photography through " +
+      "Lenxprince gives me another way to explore expression and identity, and " +
+      "that eye follows me into product work.",
+  ],
+  tldr: [
+    { label: "Role", value: "Senior Product Designer · founder" },
+    { label: "Based in", value: "Dallas, TX" },
+    { label: "Now", value: "Fidelity Charitable donor platform · co-founder of Ambasdr" },
+    { label: "Domains", value: "Fintech · Healthcare · AI · Security · Creator platforms" },
+    { label: "Works across", value: "UX, AI and front-end development (React, React Native)" },
+  ],
+  portrait: { src: "/img/portrait.jpg", width: 1447, height: 1087 },
+};
+
 /* --------------------------------------------------------- Case studies --- */
 export type CardTheme = "green" | "cream" | "black" | "navy";
 
@@ -63,11 +104,33 @@ export interface CaseStudy {
    * a study that has no measured outcome yet and the card renders no notch.
    */
   outcome?: { value: string; label: string };
+  /** Brand name shown on the home carousel card. */
+  project: string;
+  /** Card background (the study's own brand band). */
+  band: string;
+  /** Light text on the band? (false for light bands). */
+  bandDark: boolean;
+  /** Product visual for the carousel card (a real screen from the study). */
+  cardImage: { src: string; width: number; height: number };
+  /**
+   * Up to three results for the carousel card. Each value is the study's own
+   * measured number; labels are shortened from the study's own wording.
+   */
+  cardStats: { value: string; label: string }[];
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "real-estate-investing",
+    project: "Doorvest",
+    band: "#4ea37c",
+    bandDark: true,
+    cardImage: { src: "/img/cases/doorvest/hero-home.png", width: 1531, height: 887 },
+    cardStats: [
+      { value: "+40%", label: "home reservations, 3 months after launch" },
+      { value: "+13.8%", label: "visitors who went on to reserve" },
+      { value: "~80%", label: "more visits lasting past 5 minutes" },
+    ],
     outcome: { value: "+40%", label: "Increase in home reservations" },
     title: "Making Real Estate Investing Feel Simple",
     theme: "green",
@@ -81,6 +144,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "trust-at-scale",
+    project: "Synctera",
+    band: "#1b2470",
+    bandDark: true,
+    cardImage: { src: "/img/cases/synctera/hero-cases.png", width: 1800, height: 1280 },
+    cardStats: [
+      { value: "20%", label: "fewer wrongful transaction blocks" },
+      { value: "3→1", label: "tools unified into one flow" },
+    ],
     outcome: { value: "3→1", label: "Fragmented tools unified into one flow" },
     title: "Designing for Trust at Scale",
     theme: "cream",
@@ -94,6 +165,15 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "secure-file-sharing",
+    project: "Superfile",
+    band: "#1f1f1f",
+    bandDark: true,
+    cardImage: { src: "/img/cases/superfile/pay-states.png", width: 1704, height: 1544 },
+    cardStats: [
+      { value: "$14M+", label: "raised during the 0→1 period" },
+      { value: "0 → 1", label: "pay-to-unlock flow, shipped end to end" },
+      { value: "1 flow", label: "payments across macOS and web" },
+    ],
     outcome: { value: "$14M+", label: "Raised during the 0→1 period" },
     title: "Rethinking",
     titleHighlight: "Secure File Sharing",
@@ -108,6 +188,15 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "digital-identity",
+    project: "Ambasdr",
+    band: "#1c1c1a",
+    bandDark: true,
+    cardImage: { src: "/img/cases/ambasdr/home-hero.png", width: 2880, height: 1800 },
+    cardStats: [
+      { value: "500", label: "waitlist signups ahead of launch" },
+      { value: "450+", label: "research and validation conversations" },
+      { value: "0 → 1", label: "built across web, iOS and Android" },
+    ],
     outcome: { value: "500", label: "Waitlist signups before beta" },
     title: "Reimagining Digital Identity",
     theme: "cream",
@@ -121,6 +210,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "healthcare-data",
+    project: "Pareto Intel",
+    band: "#003f6b",
+    bandDark: true,
+    cardImage: { src: "/img/cases/pareto/hero-dashboard.png", width: 1800, height: 1012 },
+    cardStats: [
+      { value: "25%", label: "less time on core analyst tasks" },
+      { value: "30%", label: "fewer user errors on the same tasks" },
+    ],
     outcome: { value: "25%", label: "Reduction in task completion time" },
     title: "Making Healthcare Data Understandable",
     theme: "navy",
@@ -133,6 +230,19 @@ export const caseStudies: CaseStudy[] = [
     href: "#contact",
   },
 ];
+
+/* -------------------------------------------------------- Side projects --- */
+export interface SideProject {
+  name: string;
+  description: string;
+  image?: { src: string; width: number; height: number };
+  band: string;
+  links: { label: string; href: string }[];
+}
+
+/** Lennox's own side projects. Empty until he supplies them; the home page
+ *  hides the section (and its nav link) while this is empty. */
+export const sideProjects: SideProject[] = [];
 
 /* ------------------------------------------------------------ Approach --- */
 export interface ApproachItem {

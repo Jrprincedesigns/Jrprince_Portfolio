@@ -1,0 +1,233 @@
+.section {
+  --page: #ffffff;
+  --ink: #111111;
+  --card-w: min(44rem, 86vw);
+  background: var(--page);
+  color: var(--ink);
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  scroll-margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--container);
+  margin: 0 auto 1.25rem;
+  padding: 0 var(--gutter);
+}
+
+.title {
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.dashes {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 0.4rem;
+}
+
+.dash {
+  width: 28px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.dash::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border-radius: 2px;
+  background: rgba(17, 17, 17, 0.15);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.dash[aria-current="true"]::before {
+  background: rgba(17, 17, 17, 0.75);
+}
+
+.dash:hover::before {
+  background: rgba(17, 17, 17, 0.45);
+}
+
+.dash:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* The row lines its first card up with the section heading, then bleeds off
+   the right edge so the next card is always half in view. */
+.track {
+  --inset: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  padding: 0 var(--inset) 1rem;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: 0 0 var(--card-w);
+  scroll-snap-align: start;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--band);
+  color: #fdf8f3;
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cardTitle {
+  display: grid;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cardSub {
+  font-weight: 400;
+  opacity: 0.75;
+  max-width: 24rem;
+}
+
+.pill {
+  flex: none;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(253, 248, 243, 0.55);
+  border-radius: var(--radius-pill);
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.card:hover .pill.cover,
+.pill:hover {
+  background: rgba(253, 248, 243, 0.14);
+}
+
+/* The main link covers the whole card, so the card is one big target. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.pill:focus-visible {
+  outline: 2px solid #fdf8f3;
+  outline-offset: 3px;
+}
+
+.visual {
+  margin: clamp(1rem, 2vw, 1.5rem) 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.desc {
+  max-width: 38rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+}
+
+.statValue {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  opacity: 0.75;
+}
+
+.extra {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .cardHead {
+    flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+  }
+}

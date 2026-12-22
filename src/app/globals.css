@@ -2,7 +2,7 @@
    LENXPRINCE DESIGN — design tokens + base styles.
 
    The site is a sequence of full-bleed, self-themed sections (portrait hero →
-   introduction → case studies → approach/clients/contact). Global tokens here
+   hero → selected work → about → contact). Global tokens here
    cover typography, spacing, motion and a neutral base; each section's CSS
    Module sets its own background and text color. Typeface is Helvetica Neue
    (the wordmark/system the design was drawn in), with robust fallbacks.
@@ -212,6 +212,20 @@ h4 {
     #070708 100%
   );
   color: #fff;
+}
+
+/* Home: the contact chat sits in a rounded dark panel on the white page. */
+.home-contact {
+  background: #ffffff;
+  padding: clamp(1rem, 3vw, 2rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+}
+
+.home-contact .closing {
+  max-width: var(--container);
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  scroll-margin-top: 1rem;
 }
 
 /* Skip link: hidden until a keyboard user tabs to it. */
