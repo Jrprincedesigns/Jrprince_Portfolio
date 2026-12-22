@@ -7,10 +7,12 @@ import styles from "./HomeDock.module.css";
 export interface DockLink {
   id: string;
   label: string;
+  /** Link elsewhere (e.g. "/#work" from a case study) instead of "#id". */
+  href?: string;
 }
 
 /**
- * Floating pill nav pinned to the bottom of the home page. Highlights the
+ * Floating pill nav pinned to the bottom of the home page and case studies. Highlights the
  * section in view; the two icons open the résumé and an email.
  */
 export default function HomeDock({ links }: { links: DockLink[] }) {
@@ -38,7 +40,7 @@ export default function HomeDock({ links }: { links: DockLink[] }) {
         {links.map((l) => (
           <li key={l.id}>
             <a
-              href={`#${l.id}`}
+              href={l.href ?? `#${l.id}`}
               className={styles.link}
               aria-current={active === l.id ? "true" : undefined}
             >

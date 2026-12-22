@@ -10,8 +10,8 @@ const PILL_W = 478; //  logo + links pill (Figma 4344-1867)
 const LOGO_LEFT = 24;
 
 /**
- * Global glass-pill nav for every page except home, which has its own bottom
- * dock (HomeDock). Darker fill so it reads on light case-study pages.
+ * Global glass-pill nav for the remaining pages. Home and the case studies have
+ * the bottom dock (HomeDock) instead. Darker fill so it reads on light case-study pages.
  */
 export default function Nav() {
   const pathname = usePathname();
@@ -60,6 +60,7 @@ export default function Nav() {
     </header>
   );
 
-  if (pathname === "/") return null;
+  // Home and the case studies carry the bottom dock (HomeDock) instead.
+  if (pathname === "/" || pathname.startsWith("/work/")) return null;
   return pill;
 }
