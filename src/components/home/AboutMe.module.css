@@ -92,17 +92,22 @@
 }
 
 /* Both versions share one cell; the hidden one still holds its space. */
+/* The box eases to the shown version's height (set from AboutMe.tsx); the
+   hidden version lies over it without taking up room. */
 .views {
-  display: grid;
+  position: relative;
+  transition: height 0.35s var(--ease-out);
 }
 
 .views > * {
-  grid-area: 1 / 1;
-  align-self: start;
   transition: opacity 0.25s var(--ease-out);
 }
 
 .views > [data-active="false"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   visibility: hidden;
   opacity: 0;
 }
@@ -161,5 +166,12 @@
   .head {
     flex-direction: column;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .views,
+  .views > * {
+    transition: none;
   }
 }
