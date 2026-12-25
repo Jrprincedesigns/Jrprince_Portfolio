@@ -1,10 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  getCaseStudy,
-  getAdjacent,
-  caseOrder,
-} from "@/data/caseStudyContent";
+import { getCaseStudy, caseOrder } from "@/data/caseStudyContent";
 import CaseStudyView from "@/components/casestudy/CaseStudyView";
 
 /** Pre-render every case study at build time. */
@@ -35,6 +31,5 @@ export default async function CaseStudyPage({
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
-  const { prev, next } = getAdjacent(slug);
-  return <CaseStudyView study={study} prev={prev} next={next} />;
+  return <CaseStudyView study={study} />;
 }

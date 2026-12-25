@@ -1,0 +1,312 @@
+/* The chat card that grows out of the bottom dock. Closed, it is clipped down
+   to a small pill sitting on the dock; open, the clip opens out to the whole
+   card while the contents fade up a beat later. Closing runs it back. */
+.panel {
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: min(36rem, calc(100vw - 1rem));
+  transform: translate(-50%, 14px) scale(0.96);
+  transform-origin: 50% 100%;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #2b2b2d 0%, #1e1e20 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  color: #fff;
+  opacity: 0;
+  clip-path: inset(calc(100% - 44px) calc(50% - 64px) 0 round 22px);
+  visibility: hidden;
+  transition:
+    clip-path 0.38s var(--ease-fluid),
+    transform 0.38s var(--ease-fluid),
+    opacity 0.22s ease 0.12s,
+    visibility 0s linear 0.38s;
+}
+
+.panel[data-open="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 30px);
+  visibility: visible;
+  transition:
+    clip-path 0.56s var(--ease-fluid),
+    transform 0.56s var(--ease-fluid),
+    opacity 0.16s ease,
+    visibility 0s;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem 0.9rem 0.9rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.2s var(--ease-fluid);
+}
+
+.panel[data-open="true"] .inner {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s ease 0.16s,
+    transform 0.5s var(--ease-fluid) 0.12s;
+}
+
+/* Conversation */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: min(46vh, 26rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.35rem 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1rem);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.row[data-role="user"] {
+  justify-content: flex-end;
+}
+
+.spark {
+  flex: none;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bubble {
+  max-width: 85%;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bubble[data-role="assistant"] {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.bubble[data-role="user"] {
+  padding: 0.55rem 0.95rem;
+  border-radius: 18px 18px 6px 18px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #141414;
+}
+
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  height: 1.4em;
+}
+
+.typing i {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: dockTyping 1.2s ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dockTyping {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.error {
+  font-size: 0.8125rem;
+  color: #ffb4a8;
+}
+
+/* Suggested questions, before the first message */
+.suggestions {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 0.35rem;
+}
+
+.chip {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8125rem;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+/* Composer */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.input {
+  width: 100%;
+  min-height: 1.6em;
+  padding: 0.2rem 0.45rem;
+  border: 0;
+  background: none;
+  resize: none;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.group {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tool,
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.tool {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tool:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.tool:disabled {
+  opacity: 0.35;
+}
+
+.send {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  color: #1d1d1f;
+}
+
+.send:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.send:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.send:disabled {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tool:focus-visible,
+.send:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .panel {
+    border-radius: 26px;
+  }
+
+  .panel[data-open="true"] {
+    clip-path: inset(0 0 0 0 round 26px);
+  }
+
+  .messages {
+    max-height: 50svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-open="true"],
+  .inner,
+  .panel[data-open="true"] .inner {
+    transform: translate(-50%, 0);
+    clip-path: none;
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+
+  .inner,
+  .panel[data-open="true"] .inner {
+    transform: none;
+  }
+
+  .panel[data-open="true"] {
+    transition: opacity 0.15s ease;
+  }
+}

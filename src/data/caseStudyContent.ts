@@ -937,7 +937,7 @@ const ambasdr: CaseStudyContent = {
     "place that explains who someone is, what they do, and why it matters, and can " +
     "answer for them even when they're not in the room.",
   meta: [
-    { label: "Role", value: "Co-founder · Product Lead · AI Product Architecture" },
+    { label: "Role", value: "Co-founder · AI Product Engineer" },
     { label: "Timeline", value: "~1 year · early-stage, in refinement toward launch" },
     { label: "Team", value: "3-person founding team" },
     { label: "Platforms", value: "Web · iOS · Android" },

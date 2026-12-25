@@ -1,0 +1,36 @@
+/* The white sections sit on this one white page, so the art can run behind
+   them (cards and the contact panel stay on top of it). */
+.wrap {
+  position: relative;
+  background: #ffffff;
+}
+
+.wrap > :not(svg) {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  /* The hero's green. */
+  stroke: #142115;
+  stroke-opacity: 0.42;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  --y: 0;
+}
+
+/* Each line is drawn by how far the reveal line has passed its start. */
+.art path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: clamp(0, calc(1 - (var(--y) - var(--a)) / var(--l)), 1);
+}

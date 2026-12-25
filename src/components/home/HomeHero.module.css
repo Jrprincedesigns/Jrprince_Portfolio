@@ -1,0 +1,110 @@
+/* Home hero — deep green, one centred column, sized from the 1440-wide Figma
+   frame (avatar 150 × 164, headline 80px with a 63px middle line). */
+
+.hero {
+  position: relative;
+  /* A little under one screen, so the work heading peeks in below. */
+  height: 88svh;
+  min-height: 600px;
+  max-height: 1000px;
+  overflow: hidden;
+  background: #142115;
+  color: #f0ffdf;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+/* Avatar plus the line art anchored to it. */
+.mark {
+  position: relative;
+  width: 150px;
+  height: 164px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  position: relative;
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+/* The name sits over the headline in the same condensed face, like a label. */
+.name {
+  margin: 0 0 4px;
+  font-family: var(--font-condensed), "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.headline {
+  --size: clamp(3.25rem, 5.56vw, 5rem);
+  margin: 0;
+  font-family: var(--font-condensed), "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.big,
+.mid {
+  display: block;
+  white-space: nowrap;
+}
+
+.big {
+  font-size: var(--size);
+  line-height: 1.1;
+}
+
+.mid {
+  font-size: calc(var(--size) * 0.7875);
+  line-height: 1;
+}
+
+.thin {
+  font-weight: 200;
+}
+
+.role {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-condensed), "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 200;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Phone: start the column below the crown and end the hero just under the
+   illustration's bottom band, so the whole centre of the drawing shows. */
+@media (max-width: 720px) {
+  .hero {
+    height: auto;
+    min-height: 790px;
+    max-height: none;
+  }
+
+  .inner {
+    justify-content: flex-start;
+    padding-top: 150px;
+  }
+
+  .role {
+    max-width: 18rem;
+    font-size: 0.9375rem;
+  }
+}

@@ -1,29 +1,66 @@
-import HeroSequence from "@/components/sections/HeroSequence";
-import IntroFill from "@/components/sections/IntroFill";
-import CaseStudies from "@/components/sections/CaseStudies";
-import Approach from "@/components/sections/Approach";
-import Clients from "@/components/sections/Clients";
-import Contact from "@/components/sections/Contact";
+import HomeHero from "@/components/home/HomeHero";
+import CardCarousel, {
+  type CarouselCard,
+} from "@/components/home/CardCarousel";
+import AboutMe from "@/components/home/AboutMe";
+import HomeDock, { type DockLink } from "@/components/home/HomeDock";
+import HomeFooter from "@/components/home/HomeFooter";
+import PageArt from "@/components/home/PageArt";
+import { caseStudies, sideProjects } from "@/data/home";
 
 /**
- * LENXPRINCE DESIGN — single-page home as one scroll-choreographed sequence:
- * white splash → titles land → curtains open → portrait scrubs (head turn) →
- * snap into Introduction (text fills to ink on scroll) → Case Studies →
- * (approach · clients · contact).
- *
- * Snap points sit at each section boundary (proximity, key moments only).
+ * LENXPRINCE DESIGN — home. One screen of hero (the terracotta studio scene
+ * with the name split across it), then the work straight away as a sideways
+ * row of cards, then side projects (once there are any) and about. The footer
+ * is the contact section. A floating pill nav at the bottom jumps between
+ * sections and opens the portfolio chat.
  */
+const workCards: CarouselCard[] = caseStudies.map((cs) => ({
+  key: cs.slug,
+  project: cs.project,
+  title: [cs.title, cs.titleHighlight].filter(Boolean).join(" "),
+  description: cs.description,
+  band: cs.band,
+  image: cs.cardImage,
+  stats: cs.cardStats,
+  links: [{ label: "Read case study", href: `/work/${cs.slug}` }],
+}));
+
+const sideCards: CarouselCard[] = sideProjects.map((p) => ({
+  key: p.name,
+  project: p.name,
+  description: p.description,
+  band: p.band,
+  image: p.image,
+  links: p.links.map((l) => ({ ...l, external: l.href.startsWith("http") })),
+}));
+
+const dockLinks: DockLink[] = [
+  { id: "work", label: "Selected work" },
+  ...(sideCards.length
+    ? [{ id: "side-projects", label: "Side projects" }]
+    : []),
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function HomePage() {
   return (
     <>
-      <HeroSequence />
-      <IntroFill />
-      <CaseStudies />
-      <div className="closing">
-        <Approach />
-        <Clients />
-        <Contact />
-      </div>
+      <HomeHero />
+      <PageArt>
+        <CardCarousel id="work" title="Selected work" cards={workCards} />
+        {sideCards.length > 0 && (
+          <CardCarousel
+            id="side-projects"
+            title="Side projects"
+            cards={sideCards}
+          />
+        )}
+        <AboutMe />
+      </PageArt>
+      <HomeFooter />
+      <HomeDock links={dockLinks} />
     </>
   );
 }

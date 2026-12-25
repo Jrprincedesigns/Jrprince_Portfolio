@@ -144,11 +144,14 @@
 }
 .title {
   margin: 0;
-  max-width: 17ch;
-  font-size: clamp(30px, 4.6vw, 66px);
-  line-height: 0.99;
-  letter-spacing: -0.045em;
-  font-weight: 600;
+  max-width: 21ch;
+  text-wrap: balance;
+  /* Serif display face, matching the home page's name and figures. */
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 400;
 }
 .lead {
   margin: clamp(22px, 3vw, 34px) 0 0;
@@ -948,7 +951,8 @@
 .footer {
   background: var(--cs-dark);
   color: #fff;
-  padding-block: clamp(64px, 9vw, 100px) 36px;
+  /* Bottom room so the fixed dock never covers the last line. */
+  padding-block: clamp(64px, 9vw, 100px) 96px;
 }
 .footerInner {
   max-width: calc(var(--cs-wide) + 2 * var(--cs-gutter));
@@ -1074,10 +1078,11 @@
 }
 
 .metricValue {
-  font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem);
-  font-weight: 600;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.4rem);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--cs-accent, #4ea37c);
 }
 

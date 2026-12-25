@@ -9,7 +9,7 @@ export const site = {
   fullName: "Lennox Prince Jr.",
   wordmark: { lead: "LENX", mid: "PRINCE", tail: "DESIGN." },
   shortName: "LENXPRINCE",
-  role: "Senior Product Designer",
+  role: "AI Product Engineer",
   /** Short art line set over the portrait in the scrolling hero. */
   tagline: "Designing Intelligence for Modern Products",
   /** Plain statement for the first screen: what he does, in his own words
@@ -20,7 +20,7 @@ export const site = {
   /** Résumé PDF in /public. */
   resume: "/Lennox_Prince_Jr_Resume.pdf",
   description:
-    "Lennox Prince is a Senior Product Designer and founder in Dallas, TX, " +
+    "Lennox Prince is an AI Product Engineer and founder in Dallas, TX, " +
     "working across UX, AI, and development in fintech, healthcare, and " +
     "creator platforms.",
   url: "https://www.jrprince.design",

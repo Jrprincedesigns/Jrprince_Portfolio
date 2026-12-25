@@ -4,12 +4,13 @@ import Image from "next/image";
 import { site } from "@/data/site";
 import type {
   CaseStudyContent,
-  CaseRef,
   CaseImage,
   CaseBlock,
   CaseChapter,
 } from "@/data/caseStudyContent";
 import ChapterNav from "./ChapterNav";
+import CaseSwitcher from "./CaseSwitcher";
+import HomeDock from "@/components/home/HomeDock";
 import EmbedFrame from "./EmbedFrame";
 import HeroShowcase from "./HeroShowcase";
 import AmbasdrHero from "./reveals/AmbasdrHero";
@@ -91,6 +92,13 @@ function Figure({ img }: { img: CaseImage }) {
     </figure>
   );
 }
+
+/** The home page's bottom dock, pointing back into the home sections. */
+const DOCK_LINKS = [
+  { id: "work", label: "Selected work", href: "/#work" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
+];
 
 type DecisionBlockData = Extract<CaseBlock, { kind: "decision" }>;
 
@@ -235,15 +243,7 @@ function GroupChild({
  * bleed media and embeds sit between the groups. Simpler studies use a flat
  * block list; each `section` then renders as its own two-column split.
  */
-export default function CaseStudyView({
-  study,
-  prev,
-  next,
-}: {
-  study: CaseStudyContent;
-  prev: CaseRef | null;
-  next: CaseRef | null;
-}) {
+export default function CaseStudyView({ study }: { study: CaseStudyContent }) {
   const showHeroMedia = study.heroImage || study.draft;
   const showcase = study.heroShowcase;
 
@@ -306,8 +306,8 @@ export default function CaseStudyView({
       <section className={`${styles.hero} ${showcase ? styles.wide : styles.medium} ${showcase ? styles.heroTight : ""}`}>
         {/* Utility row: back out of the study, or go see the shipped thing. */}
         <div className={styles.heroUtility}>
-          <Link href="/#case-studies" className={styles.backLink}>
-            <span aria-hidden="true">←</span> Back to case studies
+          <Link href="/#work" className={styles.backLink}>
+            <span aria-hidden="true">←</span> Back to selected work
           </Link>
           {study.liveUrl && (
             <a
@@ -720,22 +720,7 @@ export default function CaseStudyView({
         </section>
       )}
 
-      <nav className={`${styles.divider} ${styles.wide} ${styles.pager}`} aria-label="More case studies">
-        {prev ? (
-          <Link className={`${styles.pagerLink} ${styles.pagerPrev}`} href={`/work/${prev.slug}`}>
-            <span className={styles.pagerKicker}>← Previous</span>
-            <span className={styles.pagerName}>{prev.project}</span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <Link className={`${styles.pagerLink} ${styles.pagerNext}`} href={`/work/${next.slug}`}>
-            <span className={styles.pagerKicker}>Next project →</span>
-            <span className={styles.pagerName}>{next.project}</span>
-          </Link>
-        )}
-      </nav>
+      <CaseSwitcher current={study.slug} />
 
       <footer className={`${styles.bleed} ${styles.footer}`} data-cs-dark>
         <div className={styles.footerInner}>
@@ -760,6 +745,8 @@ export default function CaseStudyView({
           </div>
         </div>
       </footer>
+
+      <HomeDock links={DOCK_LINKS} />
     </article>
   );
 }

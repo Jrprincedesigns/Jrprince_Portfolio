@@ -2,7 +2,7 @@
    LENXPRINCE DESIGN — design tokens + base styles.
 
    The site is a sequence of full-bleed, self-themed sections (portrait hero →
-   introduction → case studies → approach/clients/contact). Global tokens here
+   hero → selected work → about → contact). Global tokens here
    cover typography, spacing, motion and a neutral base; each section's CSS
    Module sets its own background and text color. Typeface is Helvetica Neue
    (the wordmark/system the design was drawn in), with robust fallbacks.
