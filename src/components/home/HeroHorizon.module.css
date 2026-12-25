@@ -1,0 +1,74 @@
+/* Rising horizon: sits on top of the hero's foot, above the scene and copy,
+   and reaches a little below the hero (the hero clips it) so the blurred
+   white layer meets the white work section with no visible seam. */
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -70px;
+  height: min(460px, 54%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 100%;
+}
+
+.dome {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  /* Lying back until scroll stands it up (set from script). */
+  transform: translateY(30%) rotateX(84deg);
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Back to front: two lifts of the hero's green, then the page itself. */
+.clay {
+  width: max(164%, 1200px);
+  left: calc(50% - max(164%, 1200px) / 2);
+  height: 100%;
+  background: #2c4230;
+  opacity: 0.8;
+  filter: blur(70px);
+}
+
+.sand {
+  width: max(152%, 1100px);
+  left: calc(50% - max(152%, 1100px) / 2);
+  height: 90%;
+  background: #8da58f;
+  opacity: 0.7;
+  filter: blur(55px);
+}
+
+.page {
+  width: max(140%, 1000px);
+  left: calc(50% - max(140%, 1000px) / 2);
+  height: calc(78% + 70px);
+  background: #ffffff;
+  filter: blur(28px);
+}
+
+/* Phone: keep the hill low so it doesn't cover the name. */
+@media (max-width: 720px) {
+  .horizon {
+    height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon {
+    display: none;
+  }
+}

@@ -27,7 +27,7 @@ export default function AboutPage() {
 
         <Reveal delay={0.1} className={styles.body}>
           <p>
-            I&apos;m {site.fullName}, a senior product designer and founder
+            I&apos;m {site.fullName}, an AI product engineer and founder
             based in {site.location.split(",")[0]}. I work across UX, AI, and
             development, which usually means designing the logic underneath a
             product as much as the screens on top of it.

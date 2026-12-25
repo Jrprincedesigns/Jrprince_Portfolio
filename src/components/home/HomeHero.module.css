@@ -1,210 +1,110 @@
-/* Home hero — terracotta studio scene + split name.
-   The video box keeps the scene's 1172:784 shape and sits flush left, so the
-   figure is never cropped top or bottom. On screens wider than the scene, the
-   right edge fades into a backdrop sampled from the scene's own right edge. */
+/* Home hero — deep green, one centred column, sized from the 1440-wide Figma
+   frame (avatar 150 × 164, headline 80px with a 63px middle line). */
 
 .hero {
-  --terracotta: #8f4536;
-  --cream: #fff4ea;
   position: relative;
   /* A little under one screen, so the work heading peeks in below. */
   height: 88svh;
-  min-height: 560px;
+  min-height: 600px;
   max-height: 1000px;
   overflow: hidden;
-  color: var(--cream);
-  background: linear-gradient(
-    to bottom,
-    #6e3327 0%,
-    #7e3a2c 10%,
-    #8a4233 25%,
-    #8f4536 55%,
-    #894031 85%,
-    #9e4f3d 90%,
-    #a85642 95%,
-    #994d3b 100%
-  );
+  background: #142115;
+  color: #f0ffdf;
 }
 
-.media {
-  position: absolute;
-  inset: 0 auto 0 0;
+.inner {
+  position: relative;
+  z-index: 1;
   height: 100%;
-  aspect-ratio: 1172 / 784;
-}
-
-.video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 82%, transparent 100%);
-}
-
-/* Copy lives in the open space to the right of the figure. The figure takes
-   about the first quarter of the scene's width (scene width = height × 1.495). */
-.copy {
-  position: absolute;
-  inset: 0 0 0 calc(clamp(560px, 88svh, 1000px) * 0.37);
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 0 var(--gutter);
+  text-align: center;
 }
 
+/* Avatar plus the line art anchored to it. */
+.mark {
+  position: relative;
+  width: 150px;
+  height: 164px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  position: relative;
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+/* The name sits over the headline in the same condensed face, like a label. */
 .name {
-  flex: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-family: var(--font-serif), Georgia, serif;
+  margin: 0 0 4px;
+  font-family: var(--font-condensed), "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1.0625rem;
   font-weight: 500;
-  font-size: clamp(3.5rem, 7.4vw, 8.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  transform: translateY(-4vh);
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
-.first,
-.last {
+.headline {
+  --size: clamp(3.25rem, 5.56vw, 5rem);
+  margin: 0;
+  font-family: var(--font-condensed), "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.big,
+.mid {
+  display: block;
   white-space: nowrap;
 }
 
-.bio {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(20rem, 30vw);
-  transform: translate(-50%, -50%) translateY(-4vh);
-  display: grid;
-  justify-items: center;
-  gap: 0.6rem;
-  text-align: center;
-  font-size: 0.9375rem;
-  line-height: 1.45;
+.big {
+  font-size: var(--size);
+  line-height: 1.1;
 }
 
-.tagline {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+.mid {
+  font-size: calc(var(--size) * 0.7875);
+  line-height: 1;
+}
+
+.thin {
+  font-weight: 200;
+}
+
+.role {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-condensed), "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 200;
+  font-size: 1rem;
+  line-height: 1.5;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 
-.statement {
-  max-width: 19rem;
-  text-wrap: balance;
-}
-
-.meta {
-  opacity: 0.85;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-}
-
-.open {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--live);
-  box-shadow: 0 0 0 3px rgba(70, 224, 138, 0.25);
-}
-
-.pill {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--cream);
-  color: #2a120c;
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.pill:hover {
-  transform: translateY(-1px);
-}
-
-.down {
-  margin-top: 0.5rem;
-  color: inherit;
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  text-decoration-color: rgba(255, 244, 234, 0.5);
-}
-
-.pill:focus-visible,
-.down:focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: 3px;
-}
-
-/* Tablet: the name sits above the bio, still to the right of the figure. */
-@media (max-width: 1200px) {
-  .copy {
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.25rem;
-    inset: 0 0 0 calc(clamp(560px, 88svh, 1000px) * 0.34);
-  }
-
-  .name {
-    flex: none;
-    gap: 0.25em;
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    transform: none;
-  }
-
-  .bio {
-    position: static;
-    width: min(20rem, 100%);
-    transform: none;
-  }
-}
-
-/* Phone: the scene on top (cropped to the figure), copy below it. */
+/* Phone: start the column below the crown and end the hero just under the
+   illustration's bottom band, so the whole centre of the drawing shows. */
 @media (max-width: 720px) {
   .hero {
     height: auto;
-    min-height: 0;
+    min-height: 790px;
     max-height: none;
-    background: #8f4536;
   }
 
-  .media {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
+  .inner {
+    justify-content: flex-start;
+    padding-top: 150px;
   }
 
-  .video {
-    object-position: 6% 50%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
-  }
-
-  .copy {
-    position: relative;
-    inset: auto;
-    padding: 1.5rem var(--gutter) 3rem;
-    row-gap: 1rem;
-  }
-
-  .name {
-    font-size: clamp(3rem, 15vw, 4.5rem);
+  .role {
+    max-width: 18rem;
+    font-size: 0.9375rem;
   }
 }

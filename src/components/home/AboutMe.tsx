@@ -1,20 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { about } from "@/data/home";
+import AboutAvatar from "./AboutAvatar";
 import { site } from "@/data/site";
 import styles from "./AboutMe.module.css";
 
 type View = "full" | "tldr";
 
-/** "About me": the full bio, or a short TL;DR of the same facts. */
+/**
+ * "About me": the standing sketch of Lennox on a pencil ground line, then the
+ * full bio or a short TL;DR of the same facts. Both versions
+ * sit in the same grid cell and only the chosen one is visible, so the
+ * section keeps the taller one's height and nothing below it jumps when the
+ * visitor switches.
+ */
 export default function AboutMe() {
   const [view, setView] = useState<View>("full");
 
   return (
     <section id="about" className={styles.section} aria-labelledby="about-title">
       <div className={styles.inner}>
+        <figure className={styles.figure}>
+          <AboutAvatar className={styles.avatar} />
+          {/* The ground he stands on, in the page's line-art green. */}
+          <svg className={styles.ground} viewBox="0 0 200 12" aria-hidden="true">
+            <path d="M20 4H180" />
+            <path d="M4 4H12M188 4H196" />
+            <path d="M46 9H84M116 9H154" />
+          </svg>
+        </figure>
         <div className={styles.text}>
           <header className={styles.head}>
             <h2 id="about-title" className={styles.title}>
@@ -42,14 +57,13 @@ export default function AboutMe() {
 
           <p className={styles.headline}>{about.headline}</p>
 
-          {view === "full" ? (
-            <div className={styles.bio}>
+          <div className={styles.views}>
+            <div className={styles.bio} data-active={view === "full"}>
               {about.bio.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
-          ) : (
-            <dl className={styles.tldr}>
+            <dl className={styles.tldr} data-active={view === "tldr"}>
               {about.tldr.map((row) => (
                 <div key={row.label} className={styles.row}>
                   <dt>{row.label}</dt>
@@ -57,7 +71,7 @@ export default function AboutMe() {
                 </div>
               ))}
             </dl>
-          )}
+          </div>
 
           <p className={styles.cta}>
             <strong>{site.availability}.</strong>{" "}
@@ -68,17 +82,6 @@ export default function AboutMe() {
             .
           </p>
         </div>
-
-        <figure className={styles.portrait}>
-          <Image
-            src={about.portrait.src}
-            alt={`Portrait of ${site.fullName}`}
-            width={about.portrait.width}
-            height={about.portrait.height}
-            sizes="(max-width: 900px) 92vw, 40vw"
-            className={styles.img}
-          />
-        </figure>
       </div>
     </section>
   );

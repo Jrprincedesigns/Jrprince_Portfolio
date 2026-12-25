@@ -25,10 +25,34 @@
   line-height: 1.1;
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.25rem;
+}
+
+.count {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(17, 17, 17, 0.5);
+  white-space: nowrap;
+}
+
+.countNow {
+  color: var(--ink);
+}
+
+/* Touch screens get a word instead of the edge arrows. */
+.swipe {
+  display: none;
+  margin-left: 0.6rem;
+  color: rgba(17, 17, 17, 0.6);
+}
+
 .dashes {
   display: flex;
   gap: 4px;
-  padding-bottom: 0.4rem;
 }
 
 .dash {
@@ -46,7 +70,7 @@
   position: absolute;
   inset: 6px 0;
   border-radius: 2px;
-  background: rgba(17, 17, 17, 0.15);
+  background: rgba(17, 17, 17, 0.22);
   transition: background var(--dur-fast) var(--ease-out);
 }
 
@@ -62,6 +86,68 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   border-radius: 3px;
+}
+
+/* Round arrow buttons on the row's edges, for mouse screens. Mouse and
+   keyboard users also have the dashes; the buttons stay out of the tab order. */
+.viewport {
+  position: relative;
+}
+
+.edge {
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(17, 17, 17, 0.06);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.edge:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.edgePrev {
+  left: max(0.75rem, calc((100vw - var(--container)) / 2 - 1.5rem));
+}
+
+.edgeNext {
+  right: max(0.75rem, calc((100vw - var(--container)) / 2 - 1.5rem));
+}
+
+.edge[data-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) scale(0.85);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    visibility 0s linear 0.2s;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 720px) {
+  .edge {
+    display: none;
+  }
+
+  .swipe {
+    display: inline;
+  }
 }
 
 /* The row lines its first card up with the section heading, then bleeds off
@@ -216,6 +302,12 @@
 }
 
 @media (max-width: 720px) {
+  /* The count and "Swipe" say enough on a phone; the dashes would crowd the
+     heading off its line. */
+  .dashes {
+    display: none;
+  }
+
   .cardHead {
     flex-direction: column;
   }

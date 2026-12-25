@@ -5,7 +5,7 @@
 
 /* ---------------------------------------------------------------- Hero --- */
 export const hero = {
-  eyebrow: "Senior Product Designer",
+  eyebrow: "AI Product Engineer",
   intro:
     "Every product starts with uncertainty. My work is deciding how the " +
     "system underneath should behave, then shaping the surface until it " +
@@ -14,6 +14,21 @@ export const hero = {
     "software.",
   sideLabel: "/Selected Work",
   portrait: "/img/portrait.jpg",
+  /** Line under the split name on the home hero (from the Figma design). */
+  meta: "Co-Founder & AI Product Engineer · Dallas, TX",
+};
+
+/** Lennox's sketch avatar (transparent PNG), used in the hero. */
+export const avatar = { src: "/img/avatar-sketch.png", width: 600, height: 657 };
+
+/** The same sketch standing (transparent PNGs, one 519×1182 canvas), used in
+ *  About: hands in pockets, and the waving pose split into body and hand. */
+export const avatarStanding = {
+  stand: "/img/about-stand.png",
+  waveBody: "/img/about-wave-body.png",
+  waveHand: "/img/about-wave-hand.png",
+  width: 519,
+  height: 1182,
 };
 
 /**
@@ -54,17 +69,18 @@ export const about = {
   headline:
     "I design the system first, then the details that make it feel intuitive.",
   bio: [
-    "I'm a senior product designer and founder based in Dallas. I work across " +
+    "I'm an AI Product Engineer and founder based in Dallas. I work across " +
       "UX, AI, and development, which usually means designing the logic " +
       "underneath a product as much as the screens on top of it.",
     "Growing up in New York taught me to appreciate different cultures, " +
       "perspectives, and the stories people carry with them. Moving across the " +
       "country taught me to embrace those differences rather than assume them " +
       "away. That mindset shapes every product I design.",
-    "My experience spans fintech, healthcare, and platforms for creators. " +
-      "I've designed tools for investigating fraud, helped people navigate real " +
-      "estate investing, and now work on making Fidelity Charitable's donor " +
-      "platform configurable for financial firms.",
+    "My experience spans fintech, healthcare, prop tech and AI platforms for " +
+      "creators. I've designed tools for investigating fraud, helped people " +
+      "navigate real estate investing, made Fidelity Charitable's donor " +
+      "platform configurable for financial firms, and now I am at Goldman " +
+      "Sachs working on AI implementation and Product Design.",
     "As co-founder of Ambasdr, I design and develop a mobile app that lets " +
       "people have a conversation with someone's professional experience. " +
       "Working directly with AI, from shaping the interactions to implementing " +
@@ -76,13 +92,12 @@ export const about = {
       "that eye follows me into product work.",
   ],
   tldr: [
-    { label: "Role", value: "Senior Product Designer · founder" },
+    { label: "Role", value: "AI Product Engineer · founder" },
     { label: "Based in", value: "Dallas, TX" },
-    { label: "Now", value: "Fidelity Charitable donor platform · co-founder of Ambasdr" },
+    { label: "Now", value: "Goldman Sachs, AI implementation and product design · co-founder of Ambasdr" },
     { label: "Domains", value: "Fintech · Healthcare · AI · Security · Creator platforms" },
     { label: "Works across", value: "UX, AI and front-end development (React, React Native)" },
   ],
-  portrait: { src: "/img/portrait.jpg", width: 1447, height: 1087 },
 };
 
 /* --------------------------------------------------------- Case studies --- */

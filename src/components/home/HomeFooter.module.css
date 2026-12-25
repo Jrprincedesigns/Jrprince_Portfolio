@@ -1,41 +1,51 @@
-.footer {
-  background: #ffffff;
-  color: #111;
-  padding: 0 0 7rem;
-}
-
-.inner {
+/* A frosted card resting on the painted meadow. */
+.card {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1rem 2rem;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 2.5rem var(--gutter) 0;
-  border-top: 1px solid #ececec;
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 10px 30px rgba(40, 45, 25, 0.12);
+  color: #111;
   font-size: 0.8125rem;
 }
 
 .line {
-  color: #444;
+  color: #333;
 }
 
 .copy {
-  margin-top: 0.5rem;
-  color: #888;
+  margin-top: 0.25rem;
+  color: #666;
+}
+
+.follow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .label {
-  color: #888;
-  margin-bottom: 0.5rem;
+  color: #666;
 }
 
 .follow ul {
   list-style: none;
-  display: grid;
-  gap: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 
 .follow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: #111;
   text-decoration: none;
 }
@@ -45,8 +55,19 @@
   text-underline-offset: 0.2em;
 }
 
-@media (max-width: 600px) {
-  .inner {
+@media (max-width: 720px) {
+  .card {
     flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .follow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .follow a {
+    min-height: 44px;
   }
 }

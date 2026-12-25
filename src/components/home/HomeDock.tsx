@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
+import DockChat, { type DockChatHandle } from "./DockChat";
 import styles from "./HomeDock.module.css";
 
 export interface DockLink {
@@ -13,10 +14,27 @@ export interface DockLink {
 
 /**
  * Floating pill nav pinned to the bottom of the home page and case studies. Highlights the
- * section in view; the two icons open the résumé and an email.
+ * section in view; the two icons open the résumé and an email. "Chat" grows
+ * the portfolio chat out of the dock; picking anything else in the dock, the
+ * close button or Escape folds it back in.
  */
 export default function HomeDock({ links }: { links: DockLink[] }) {
   const [active, setActive] = useState<string | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const chatRef = useRef<DockChatHandle>(null);
+  const chatButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Put the cursor in the message box once the card has opened out.
+  useEffect(() => {
+    if (!chatOpen) return;
+    const t = window.setTimeout(() => chatRef.current?.focus(), 260);
+    return () => window.clearTimeout(t);
+  }, [chatOpen]);
+
+  function closeChat(returnFocus = false) {
+    setChatOpen(false);
+    if (returnFocus) chatButtonRef.current?.focus();
+  }
 
   useEffect(() => {
     const els = links
@@ -28,7 +46,7 @@ export default function HomeDock({ links }: { links: DockLink[] }) {
           if (e.isIntersecting) setActive(e.target.id);
         }
       },
-      { rootMargin: "-45% 0px -45% 0px" }
+      { rootMargin: "-45% 0px -45% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -36,18 +54,38 @@ export default function HomeDock({ links }: { links: DockLink[] }) {
 
   return (
     <nav className={styles.dock} aria-label="Sections">
+      <DockChat
+        id="dock-chat"
+        ref={chatRef}
+        open={chatOpen}
+        onClose={() => closeChat(true)}
+      />
       <ul className={styles.list}>
         {links.map((l) => (
           <li key={l.id}>
             <a
               href={l.href ?? `#${l.id}`}
               className={styles.link}
-              aria-current={active === l.id ? "true" : undefined}
+              aria-current={!chatOpen && active === l.id ? "true" : undefined}
+              onClick={() => closeChat()}
             >
               {l.label}
             </a>
           </li>
         ))}
+        <li>
+          <button
+            ref={chatButtonRef}
+            type="button"
+            className={`${styles.link} ${styles.chat}`}
+            aria-expanded={chatOpen}
+            aria-controls="dock-chat"
+            data-cta="Open chat"
+            onClick={() => setChatOpen((o) => !o)}
+          >
+            Chat
+          </button>
+        </li>
         <li className={styles.sep} aria-hidden="true" />
         <li>
           <a
@@ -55,6 +93,7 @@ export default function HomeDock({ links }: { links: DockLink[] }) {
             target="_blank"
             rel="noopener"
             data-cta="Résumé"
+            onClick={() => closeChat()}
             className={styles.icon}
             aria-label="Résumé (PDF)"
             title="Résumé"
@@ -74,6 +113,7 @@ export default function HomeDock({ links }: { links: DockLink[] }) {
           <a
             href={`mailto:${site.email}`}
             className={styles.icon}
+            onClick={() => closeChat()}
             aria-label="Email me"
             title="Email"
             data-cta="Email me"

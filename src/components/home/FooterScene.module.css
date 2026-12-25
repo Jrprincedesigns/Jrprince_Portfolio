@@ -1,0 +1,183 @@
+/* Colours sampled from the painting, so the page runs into its sky at the top
+   and its meadow carries on underneath. */
+.footer {
+  position: relative;
+  --sky: #b2cfe0;
+  --meadow: #a8af8c;
+  background: var(--meadow);
+}
+
+/* The white page fades into the painted sky above the scene. */
+.sky {
+  height: clamp(4rem, 9vw, 8rem);
+  background: linear-gradient(to bottom, #ffffff 0%, var(--sky) 100%);
+}
+
+.scene {
+  position: relative;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 2752 / 1536;
+  overflow: hidden;
+  /* Shows above the scene while it is still rising; matches its sky. */
+  background: var(--sky);
+}
+
+/* Softens the painting's top edge into the sky band above it. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14%;
+  background: linear-gradient(to bottom, var(--sky), rgba(178, 207, 224, 0));
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: translateY(14%) scale(1.1);
+  will-change: transform;
+}
+
+/* The sharp painting, the transparent walker video over it, and the still of
+   him on the path for reduced motion. */
+.scenery,
+.walker,
+.still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* The walker video (from the 4K clips) covers only the strip he walks
+   through: rows 386–1272 of the 2752×1536 painting, at the painting's scale. */
+.walker {
+  inset: auto 0 auto 0;
+  top: 25.13%;
+  height: 57.68%;
+}
+
+.still {
+  display: none;
+}
+
+/* On wide screens the card sits on the meadow in front of the path. The
+   bottom fifth of the painting is plain meadow, kept clear for it. */
+.cardWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding-inline: var(--gutter);
+}
+
+/* The hero's rising horizon, upside down: blurred hills hanging from the
+   white page over the top of the painting. It is clipped to the footer so
+   it never washes over the contact panel above, and sits above the painting
+   but below the footer card. */
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  overflow: hidden;
+  height: min(520px, 62%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 0;
+}
+
+.dome {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.hill {
+  position: absolute;
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* Back to front: the painting's sky, a pale mist, then the page itself. */
+.haze {
+  width: max(164%, 1200px);
+  left: calc(50% - max(164%, 1200px) / 2);
+  height: 100%;
+  background: #b2cfe0;
+  opacity: 0.55;
+  filter: blur(70px);
+}
+
+.mist {
+  width: max(152%, 1100px);
+  left: calc(50% - max(152%, 1100px) / 2);
+  height: 90%;
+  background: #e8eef0;
+  opacity: 0.7;
+  filter: blur(55px);
+}
+
+.page {
+  width: max(140%, 1000px);
+  left: calc(50% - max(140%, 1000px) / 2);
+  height: 78%;
+  background: #ffffff;
+  filter: blur(28px);
+}
+
+.cardWrap {
+  z-index: 3;
+}
+
+/* Room for the floating dock to sit on the meadow. */
+.ground {
+  height: 5.5rem;
+}
+
+@media (max-width: 720px) {
+  .horizon {
+    height: 240px;
+  }
+}
+
+@media (max-width: 999px) {
+  .cardWrap {
+    position: static;
+    padding-top: 1rem;
+  }
+
+  .ground {
+    height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transform: none;
+  }
+
+  .walker,
+  .scenery,
+  .horizon {
+    display: none;
+  }
+
+  .still {
+    display: block;
+  }
+}

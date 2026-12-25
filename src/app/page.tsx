@@ -1,16 +1,19 @@
 import HomeHero from "@/components/home/HomeHero";
-import CardCarousel, { type CarouselCard } from "@/components/home/CardCarousel";
+import CardCarousel, {
+  type CarouselCard,
+} from "@/components/home/CardCarousel";
 import AboutMe from "@/components/home/AboutMe";
 import HomeDock, { type DockLink } from "@/components/home/HomeDock";
 import HomeFooter from "@/components/home/HomeFooter";
-import Contact from "@/components/sections/Contact";
+import PageArt from "@/components/home/PageArt";
 import { caseStudies, sideProjects } from "@/data/home";
 
 /**
  * LENXPRINCE DESIGN — home. One screen of hero (the terracotta studio scene
  * with the name split across it), then the work straight away as a sideways
- * row of cards, then side projects (once there are any), about, and contact.
- * A floating pill nav at the bottom jumps between sections.
+ * row of cards, then side projects (once there are any) and about. The footer
+ * is the contact section. A floating pill nav at the bottom jumps between
+ * sections and opens the portfolio chat.
  */
 const workCards: CarouselCard[] = caseStudies.map((cs) => ({
   key: cs.slug,
@@ -34,7 +37,9 @@ const sideCards: CarouselCard[] = sideProjects.map((p) => ({
 
 const dockLinks: DockLink[] = [
   { id: "work", label: "Selected work" },
-  ...(sideCards.length ? [{ id: "side-projects", label: "Side projects" }] : []),
+  ...(sideCards.length
+    ? [{ id: "side-projects", label: "Side projects" }]
+    : []),
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -43,16 +48,17 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <CardCarousel id="work" title="Selected work" cards={workCards} />
-      {sideCards.length > 0 && (
-        <CardCarousel id="side-projects" title="Side projects" cards={sideCards} />
-      )}
-      <AboutMe />
-      <div className="home-contact">
-        <div className="closing">
-          <Contact />
-        </div>
-      </div>
+      <PageArt>
+        <CardCarousel id="work" title="Selected work" cards={workCards} />
+        {sideCards.length > 0 && (
+          <CardCarousel
+            id="side-projects"
+            title="Side projects"
+            cards={sideCards}
+          />
+        )}
+        <AboutMe />
+      </PageArt>
       <HomeFooter />
       <HomeDock links={dockLinks} />
     </>

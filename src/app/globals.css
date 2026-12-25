@@ -214,20 +214,6 @@ h4 {
   color: #fff;
 }
 
-/* Home: the contact chat sits in a rounded dark panel on the white page. */
-.home-contact {
-  background: #ffffff;
-  padding: clamp(1rem, 3vw, 2rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
-}
-
-.home-contact .closing {
-  max-width: var(--container);
-  margin: 0 auto;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  scroll-margin-top: 1rem;
-}
-
 /* Skip link: hidden until a keyboard user tabs to it. */
 .skip-link {
   position: fixed;

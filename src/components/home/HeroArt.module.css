@@ -1,0 +1,27 @@
+/* 1440 × 792 drawing, positioned so its medallion centre (720, 239) lands on
+   the avatar's centre. The avatar box is 150 × 164 and its top sits at y 157
+   in the drawing. */
+.art {
+  position: absolute;
+  left: calc(50% - 720px);
+  top: -157px;
+  width: 1440px;
+  height: 792px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #f0ffdf;
+  stroke-opacity: 0.5;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  --p: 0;
+}
+
+/* Progress --p (0–1) runs from the avatar outward: each line, by its
+   distance --t from him, draws over its own quarter of that progress. */
+.art path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: clamp(0, calc(1 - (var(--p) - var(--t) * 0.75) / 0.25), 1);
+}
