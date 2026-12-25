@@ -26,14 +26,31 @@ const workCards: CarouselCard[] = caseStudies.map((cs) => ({
   links: [{ label: "Read case study", href: `/work/${cs.slug}` }],
 }));
 
-const sideCards: CarouselCard[] = sideProjects.map((p) => ({
-  key: p.name,
-  project: p.name,
-  description: p.description,
-  band: p.band,
-  image: p.image,
-  links: p.links.map((l) => ({ ...l, external: l.href.startsWith("http") })),
-}));
+const sideCards: CarouselCard[] = sideProjects.length
+  ? [
+      ...sideProjects.map((p) => ({
+        key: p.name,
+        project: p.name,
+        title: p.title,
+        description: p.description,
+        band: p.band,
+        image: p.image,
+        stats: p.stats,
+        links: p.links.map((l) => ({
+          ...l,
+          external: l.href.startsWith("http"),
+        })),
+      })),
+      {
+        key: "coming-soon",
+        project: "More projects coming soon",
+        description: "More side projects are on the way.",
+        band: "transparent",
+        links: [],
+        placeholder: true,
+      },
+    ]
+  : [];
 
 const dockLinks: DockLink[] = [
   { id: "work", label: "Selected work" },

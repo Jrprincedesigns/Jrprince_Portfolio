@@ -75,6 +75,8 @@ export type CaseBlock = (
   | {
       kind: "media";
       variant: "wide" | "panel" | "tall" | "grid";
+      /** Grid only: columns on wide screens (defaults to 2). Phones use 2. */
+      columns?: number;
       images?: CaseImage[];
       labels?: string[];
       /** Cap the figure's rendered width in px, overriding the container width.
@@ -171,8 +173,9 @@ export interface CaseStudyContent {
   draft?: boolean;
 }
 
-/** Canonical order (mirrors the home grid) — used for prev/next. */
-export const caseOrder = caseStudies.map((c) => c.slug);
+/** Canonical order (the home grid, then side-project studies) — used for
+ *  prev/next, static params, the sitemap and the chat's grounding. */
+export const caseOrder = [...caseStudies.map((c) => c.slug), "blcksht"];
 
 const BRAND: Record<string, string> = {
   "real-estate-investing": "Doorvest",
@@ -180,6 +183,7 @@ const BRAND: Record<string, string> = {
   "secure-file-sharing": "Superfile",
   "digital-identity": "Ambasdr",
   "healthcare-data": "Pareto Intel",
+  blcksht: "BLCKSHT",
 };
 
 /* ------------------------------------------------------- Doorvest (full) --- */
@@ -1556,12 +1560,387 @@ const pareto: CaseStudyContent = {
   ],
 };
 
+/* -------------------------------------------------------- BLCKSHT (full) --- */
+// Side project, not in the Selected work row: linked from the Side projects
+// row on the home page. Every fact and number comes from the founder's brief.
+const P = (name: string, alt: string): CaseImage => ({
+  src: `/img/cases/blcksht/${name}.webp`,
+  w: 720,
+  h: 1558,
+  alt,
+});
+
+const blcksht: CaseStudyContent = {
+  slug: "blcksht",
+  project: "BLCKSHT",
+  liveUrl: "https://www.blcksht.com",
+  liveLabel: "Visit blcksht.com",
+  title: "Finding your people in a new city.",
+  lead:
+    "BLCKSHT is a mobile app that helps people find events, restaurants and " +
+    "experiences by vibe, then save them to an itinerary. It's built around " +
+    "Black culture and Black-owned places, and open to anyone. I co-founded it " +
+    "and took it from a first commit in January 2026 to a public App Store " +
+    "launch that October.",
+  meta: [
+    { label: "Role", value: "Co-founder, product design and engineering" },
+    { label: "Timeline", value: "Jan 2026 – now · public launch October 2026" },
+    { label: "Team", value: "Two co-founders and an engineer" },
+    { label: "Platforms", value: "iOS · Android · Web" },
+  ],
+  heroShowcase: {
+    image: P("home", "BLCKSHT's Home screen: the next saved event, local curators and the active campaign."),
+    band: "#5D3A9B",
+    cardMaxWidth: 300,
+  },
+  theme: "dark",
+  accent: "#00BF9C",
+  outcomes: [
+    { value: "270", label: "Members, up from 109 in September, with new members every week" },
+    { value: "13", label: "Cities live, up from six in the soft-launch plan" },
+    { value: "1,000+", label: "Black-owned restaurants listed, with ownership source-verified" },
+  ],
+  blocks: [
+    {
+      kind: "group",
+      label: "Why it exists",
+      id: "why",
+      blocks: [
+        {
+          kind: "section",
+          title: "Why it exists",
+          kicker: "Culture deserves more than a search bar.",
+          body: [
+            "I moved to Dallas as a transplant. I had no friends there and didn't know where to go to meet people, network, have fun, get dinner or catch a basketball game. I'd felt the same way in Chicago, and after the pandemic I saw many more people relocating for work.",
+            "BLCKSHT is for people who are new to a city or visiting one, and who want events, food and experiences rooted in Black culture. Our answer: filter by feeling instead of keyword, follow local curators, and keep the plan in one place.",
+            "We tested it informally with people we knew: my friends and network, and my co-founder's.",
+          ],
+        },
+        {
+          kind: "quote",
+          text: "Your city, your vibe. Find events, restaurants, and experiences that feel like you.",
+        },
+      ],
+    },
+    {
+      kind: "media",
+      variant: "wide",
+      images: [
+        {
+          src: "/img/cases/blcksht/site-landing.webp",
+          w: 1600,
+          h: 1000,
+          alt: "The BLCKSHT website: vibe-based travel for Black culture, community, and connection.",
+        },
+      ],
+    },
+    {
+      kind: "group",
+      label: "The product",
+      id: "product",
+      blocks: [
+        {
+          kind: "section",
+          title: "From first launch to a saved plan",
+          body: [
+            "A short intro leads into Apple, Google or email sign-in, then a few quick steps: age, identity, core vibe, preferred time of day, username, photo and notifications. Anyone can browse as a guest first.",
+            "Home leads with your next saved event, the curators you follow, the active campaign, tonight's venues, and suggested events and restaurants for your city. Discover puts Events, Restaurants and Experiences on one screen, filtered by date, vibe and curator. Tapping a card opens a sheet to buy a ticket, share or save, and saved items land on a day-by-day itinerary.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "media",
+      variant: "grid",
+      columns: 4,
+      images: [
+        P("intro", "The first-launch intro"),
+        P("home", "Home"),
+        P("discover", "Discover: events by day and vibe"),
+        P("event-sheet-clean", "The event sheet: buy a ticket or add to the itinerary"),
+      ],
+    },
+    {
+      kind: "media",
+      variant: "grid",
+      columns: 4,
+      images: [
+        P("itinerary", "The event just added, on the itinerary"),
+        P("discover-restaurants", "Discover: restaurants"),
+        P("city-picker", "All 13 cities"),
+        P("onboarding-time", "Onboarding: preferred time of day"),
+      ],
+    },
+    {
+      kind: "group",
+      label: "Designing around vibe",
+      id: "vibe",
+      blocks: [
+        {
+          kind: "section",
+          title: "Vibe is the way in",
+          body: [
+            "BLCKSHT is organised around vibe, so people browse by feeling instead of keyword. The app pulls in events, and we built the AI event sorting and the ranking on top. Each event gets at most two vibes, and a ranking scores every event for every person, weighing their vibe most, then their preferred time of day and how recent the event is, plus popularity and image quality.",
+            "All 13 vibes live in one file that generates the app's types, with a check that catches the two drifting apart.",
+          ],
+        },
+        {
+          kind: "decision",
+          topic: "Taxonomy",
+          title: "Grow the vibe roster, and set who decides an event's vibe.",
+          constraint:
+            "Seven vibes had to cover every event, and our two automatic methods disagreed: keyword matching and AI agreed on only 29% of events.",
+          notTaken: "Reclassifying every past event under the new roster. We ruled out a historical backfill.",
+          chosen:
+            "A 12-vibe roster with at most two vibes per event, where a curator's choice wins, then the AI, then keywords. “Queer” became “LGBTQ+”, and “Group Friendly” was dropped because it was too general: any vibe can be something you do with a group. A 13th vibe, Wellness, followed in September.",
+          tradeoff: "The six new vibes launched sparse and filled in over the following days.",
+          body: ["My co-founder, our CEO, led the original set of vibes."],
+        },
+      ],
+    },
+    {
+      kind: "reveal",
+      name: "blcksht-vibe-sort",
+      caption: "Keyword and AI disagree, so a curator's pick wins: at most two vibes per event",
+    },
+    {
+      kind: "media",
+      variant: "grid",
+      columns: 3,
+      images: [
+        P("before-discover", "February: Discover with the original vibe names"),
+        P("discover", "Now: events by day and vibe"),
+        P("onboarding-vibe", "Onboarding asks for a core vibe"),
+      ],
+    },
+    {
+      kind: "group",
+      label: "Getting through App Review",
+      id: "app-review",
+      blocks: [
+        {
+          kind: "section",
+          title: "Two rejections, two product decisions",
+          body: [
+            "Apple rejected the app twice before it went live. Both times, meeting the guideline meant changing the product, not only the store listing.",
+          ],
+        },
+        {
+          kind: "decision",
+          topic: "Identity",
+          title: "Ship a new iPhone app to change a name Apple wouldn't accept.",
+          constraint:
+            "Apple rejected build 150 under guideline 2.3.8, saying the name wasn't suitable for all age groups, even after we fixed the visible name and the developer name. The bundle ID still spelled the old name, and a bundle ID can't be renamed.",
+          notTaken: "Moving Android too. Google Play never objected to the package name, so Android stayed put.",
+          chosen:
+            "A new iOS app under a new bundle ID, with a one-time “BLCKSHT has moved” sheet in the old one. The name became BLCKSHT and the icon became the “!B” mark, because Apple required something suitable for all ages, even though the app is for adults.",
+          tradeoff:
+            "A new App Store record, people with both apps installed, and extra code so each app works out which one it is. Both share one codebase and one update channel.",
+        },
+      ],
+    },
+    {
+      kind: "reveal",
+      name: "blcksht-rename",
+      caption: "The icon through 2026, and the notice that sent iPhone users to the new app",
+    },
+    {
+      kind: "group",
+      label: "Browsing first",
+      id: "guest",
+      blocks: [
+        {
+          kind: "decision",
+          topic: "Access",
+          title: "Let people browse before asking for an account.",
+          constraint: "Apple rejected the app under guideline 5.1.1(v) because browsing required an account.",
+          notTaken: "Dropping people straight onto Home. We kept the landing screen first.",
+          chosen:
+            "A “Browse events” option on the landing screen. Sign-in is asked for only when someone saves, follows or favourites something.",
+          tradeoff:
+            "Every personal action needed a guest path, and returning someone to their task after a real sign-in couldn't be tested in the simulator.",
+        },
+      ],
+    },
+    {
+      kind: "reveal",
+      name: "blcksht-guest-flow",
+      caption: "Browse first, sign in last: an account is asked for only on save, follow or favourite",
+    },
+    {
+      kind: "group",
+      label: "Keeping Events clear",
+      id: "events",
+      blocks: [
+        {
+          kind: "decision",
+          topic: "Information architecture",
+          title: "Keep Events and Experiences separate, even when concerts went missing.",
+          constraint: "Ticketed concerts didn't show up under Events.",
+          notTaken: "Merging them into Events. We shipped that, then reverted it in under four hours.",
+          chosen: "Ticketed concerts and bookable experiences live only in Experiences.",
+          tradeoff:
+            "Concerts stay one step away for anyone browsing Events. In return, “Events” means one thing.",
+        },
+      ],
+    },
+    {
+      kind: "group",
+      label: "Curators & campaigns",
+      id: "curators",
+      blocks: [
+        {
+          kind: "section",
+          title: "Locals who know the culture",
+          body: [
+            "Approved local curators get a profile, create events, pick restaurants for a “Good Eats” list and see insights about their audience. Our team can also set up a curator's page and hand it over with a one-time claim link.",
+            "Analytics are first-party and consent-based. The percentages and breakdowns curators see are hidden for any group under 25 people, and the database enforces it.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "media",
+      variant: "grid",
+      columns: 3,
+      images: [
+        P("curator", "A curator profile"),
+        P("home-rails", "Suggested events and Good Eats on Home"),
+        P("analytics-consent", "Plain-language analytics consent"),
+      ],
+    },
+    {
+      kind: "section",
+      title: "Campaigns",
+      body: [
+        "In about ten weeks we shipped five time-boxed collections: NFL Game Day, a voter guide, NBA Game Day, Houston tech week and Miami Art Basel. All five run on one reusable screen.",
+      ],
+    },
+    {
+      kind: "media",
+      variant: "wide",
+      images: [
+        {
+          src: "/img/cases/blcksht/campaigns.webp",
+          w: 1624,
+          h: 924,
+          alt: "Campaign art for NFL Game Day, NBA Game Day, Houston tech week and Miami Art Basel.",
+        },
+      ],
+    },
+    {
+      kind: "group",
+      label: "System & craft",
+      id: "system",
+      blocks: [
+        {
+          kind: "section",
+          title: "A system to build on",
+          body: [
+            "The app runs on its own design tokens: a purple primary, teal accents, Bebas Neue for headings and Inter for body text, with set spacing, radius and motion scales. Reduce Motion is respected.",
+            "The component library is custom, with 168 Storybook story files and checks for token use and story coverage.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "stats",
+      items: [
+        { value: "168", label: "Storybook story files" },
+        { value: "3,032", label: "Automated tests, up from 1,172 in early October" },
+        { value: "292", label: "Merged pull requests" },
+      ],
+    },
+    {
+      kind: "media",
+      variant: "grid",
+      columns: 3,
+      images: [
+        P("loading", "Loading: skeleton cards"),
+        P("empty", "Empty: no events found"),
+        P("itinerary", "Success: the event just added"),
+      ],
+    },
+    {
+      kind: "group",
+      label: "Before → after",
+      id: "evolution",
+      blocks: [
+        {
+          kind: "evolution",
+          rows: [
+            { before: "The original name and the “@” icon", after: "BLCKSHT and the “!B” mark" },
+            { before: "Home led by a week strip, on navy with white cards", after: "A dark Home led by the next event, curators and campaigns, with image-first cards and a glass tab bar" },
+            { before: "7 vibes on placeholder events", after: "13 vibes on real events, sorted and ranked for each person" },
+            { before: "A plain black landing screen, account required", after: "A photographic intro, clear sign-in buttons and guest browsing" },
+            { before: "Six cities in the soft-launch plan", after: "13 cities live" },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "media",
+      variant: "grid",
+      columns: 4,
+      images: [
+        P("before-landing", "January: landing, account required"),
+        P("sign-in", "Now: sign-in, with Browse events"),
+        P("before-home", "February: Home"),
+        P("home", "Now: Home"),
+      ],
+    },
+    {
+      kind: "group",
+      label: "My role",
+      id: "role",
+      blocks: [
+        {
+          kind: "section",
+          title: "My role",
+          body: [
+            "I co-founded BLCKSHT and led product design and engineering, writing about 94% of the 1,177 commits on the main branch. We built the events pipeline, AI event sorting and ranking.",
+            "I used Claude Code as a coding partner. I set the direction, designed the product, and decided what shipped.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "group",
+      label: "Outcome",
+      id: "outcome",
+      blocks: [
+        {
+          kind: "section",
+          title: "Live on both stores",
+          body: [
+            "BLCKSHT went public on the App Store in October 2026 after passing review, and it's live on iOS and Android. It covers 13 cities, with more than 1,000 Black-owned restaurants listed and over 23,000 events pulled in since May.",
+            "Membership grew from 109 on 20 September to 270, with new members every week.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "media",
+      variant: "wide",
+      images: [
+        {
+          src: "/img/cases/blcksht/site-mission.webp",
+          w: 1600,
+          h: 1000,
+          alt: "The BLCKSHT website's mission: culture deserves more than a search bar.",
+        },
+      ],
+    },
+  ],
+};
+
 const FULL: Record<string, CaseStudyContent> = {
   "real-estate-investing": doorvest,
   "secure-file-sharing": superfile,
   "trust-at-scale": synctera,
   "digital-identity": ambasdr,
   "healthcare-data": pareto,
+  blcksht,
 };
 
 /** Draft content synthesized from the card until the real write-up lands. */

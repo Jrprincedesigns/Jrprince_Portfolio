@@ -15,6 +15,8 @@ export interface CarouselCard {
   stats?: { value: string; label: string }[];
   /** The first link covers the whole card; the rest sit beside it. */
   links: { label: string; href: string; external?: boolean }[];
+  /** A quiet dashed "coming soon" card: no link, no image. */
+  placeholder?: boolean;
 }
 
 /**
@@ -208,6 +210,24 @@ export default function CardCarousel({
         <ul ref={trackRef} className={styles.track}>
           {cards.map((c, i) => {
             const [main, ...extra] = c.links;
+            if (c.placeholder) {
+              return (
+                <li key={c.key} className={styles.item}>
+                  <article
+                    className={`${styles.card} ${styles.placeholder}`}
+                    aria-labelledby={`${id}-card-${i}`}
+                  >
+                    <span className={styles.placeholderMark} aria-hidden="true">
+                      +
+                    </span>
+                    <h3 id={`${id}-card-${i}`} className={styles.placeholderTitle}>
+                      {c.project}
+                    </h3>
+                    <p className={styles.placeholderText}>{c.description}</p>
+                  </article>
+                </li>
+              );
+            }
             return (
               <li key={c.key} className={styles.item}>
                 <article

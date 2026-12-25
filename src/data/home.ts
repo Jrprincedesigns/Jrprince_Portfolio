@@ -249,15 +249,40 @@ export const caseStudies: CaseStudy[] = [
 /* -------------------------------------------------------- Side projects --- */
 export interface SideProject {
   name: string;
+  /** Card headline under the name. */
+  title?: string;
   description: string;
   image?: { src: string; width: number; height: number };
   band: string;
+  /** Up to three results, each the project's own measured number. */
+  stats?: { value: string; label: string }[];
   links: { label: string; href: string }[];
 }
 
-/** Lennox's own side projects. Empty until he supplies them; the home page
- *  hides the section (and its nav link) while this is empty. */
-export const sideProjects: SideProject[] = [];
+/** Lennox's own side projects. The home page hides the section (and its nav
+ *  link) while this is empty, and ends the row with a "coming soon" card. */
+export const sideProjects: SideProject[] = [
+  {
+    name: "BLCKSHT",
+    title: "Finding your people in a new city",
+    description:
+      "I moved to Dallas without knowing anyone or where to go, so I " +
+      "co-founded BLCKSHT, an app that helps people find events, food and " +
+      "experiences rooted in Black culture. We went from first commit in " +
+      "January to a public App Store launch in October 2026.",
+    image: { src: "/img/cases/blcksht/card.webp", width: 1920, height: 1080 },
+    band: "#5D3A9B",
+    stats: [
+      { value: "13", label: "cities" },
+      { value: "1,000+", label: "Black-owned restaurants" },
+      { value: "270", label: "members and growing" },
+    ],
+    links: [
+      { label: "Read case study", href: "/work/blcksht" },
+      { label: "Visit blcksht.com", href: "https://www.blcksht.com" },
+    ],
+  },
+];
 
 /* ------------------------------------------------------------ Approach --- */
 export interface ApproachItem {
