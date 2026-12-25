@@ -1579,12 +1579,12 @@ const blcksht: CaseStudyContent = {
   lead:
     "BLCKSHT is a mobile app that helps people find events, restaurants and " +
     "experiences by vibe, then save them to an itinerary. It's built around " +
-    "Black culture and Black-owned places, and open to anyone. I co-founded it " +
-    "and took it from a first commit in January 2026 to a public App Store " +
-    "launch that October.",
+    "Black culture and Black-owned places, and open to anyone. As co-founder " +
+    "and AI product engineer, I helped take it to a public App Store launch " +
+    "in October 2026.",
   meta: [
-    { label: "Role", value: "Co-founder, product design and engineering" },
-    { label: "Timeline", value: "Jan 2026 – now · public launch October 2026" },
+    { label: "Role", value: "Co-Founder and AI Product Engineer" },
+    { label: "Timeline", value: "Apr 2026 – now · public launch October 2026" },
     { label: "Team", value: "Two co-founders and an engineer" },
     { label: "Platforms", value: "iOS · Android · Web" },
   ],
@@ -1898,7 +1898,7 @@ const blcksht: CaseStudyContent = {
           kind: "section",
           title: "My role",
           body: [
-            "I co-founded BLCKSHT and led product design and engineering, writing about 94% of the 1,177 commits on the main branch. We built the events pipeline, AI event sorting and ranking.",
+            "As co-founder and AI product engineer, I led product design and engineering, writing about 94% of the 1,177 commits on the main branch. We built the events pipeline, AI event sorting and ranking.",
             "I used Claude Code as a coding partner. I set the direction, designed the product, and decided what shipped.",
           ],
         },

@@ -268,8 +268,8 @@ export const sideProjects: SideProject[] = [
     description:
       "I moved to Dallas without knowing anyone or where to go, so I " +
       "co-founded BLCKSHT, an app that helps people find events, food and " +
-      "experiences rooted in Black culture. We went from first commit in " +
-      "January to a public App Store launch in October 2026.",
+      "experiences rooted in Black culture. It launched publicly on the App " +
+      "Store in October 2026.",
     image: { src: "/img/cases/blcksht/card.webp", width: 1920, height: 1080 },
     band: "#5D3A9B",
     stats: [
