@@ -1,3 +1,4 @@
+import { caseStudies } from "@/data/home";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -23,6 +24,9 @@ import ParetoRecapture from "./reveals/ParetoRecapture";
 import ParetoRiskDistribution from "./reveals/ParetoRiskDistribution";
 import DoorvestPanels from "./reveals/DoorvestPanels";
 import LiveResearchStickies from "./reveals/LiveResearchStickies";
+import BlckshtVibeSort from "./reveals/BlckshtVibeSort";
+import BlckshtRename from "./reveals/BlckshtRename";
+import BlckshtGuestFlow from "./reveals/BlckshtGuestFlow";
 import SuperfileHero from "./reveals/SuperfileHero";
 import SuperfileEcosystem from "./reveals/SuperfileEcosystem";
 import SuperfilePayCard from "./reveals/SuperfilePayCard";
@@ -306,9 +310,16 @@ export default function CaseStudyView({ study }: { study: CaseStudyContent }) {
       <section className={`${styles.hero} ${showcase ? styles.wide : styles.medium} ${showcase ? styles.heroTight : ""}`}>
         {/* Utility row: back out of the study, or go see the shipped thing. */}
         <div className={styles.heroUtility}>
-          <Link href="/#work" className={styles.backLink}>
-            <span aria-hidden="true">←</span> Back to selected work
-          </Link>
+          {/* Side-project studies aren't in the Selected work row. */}
+          {caseStudies.some((c) => c.slug === study.slug) ? (
+            <Link href="/#work" className={styles.backLink}>
+              <span aria-hidden="true">←</span> Back to selected work
+            </Link>
+          ) : (
+            <Link href="/#side-projects" className={styles.backLink}>
+              <span aria-hidden="true">←</span> Back to side projects
+            </Link>
+          )}
           {study.liveUrl && (
             <a
               className={styles.liveLink}
@@ -499,6 +510,15 @@ export default function CaseStudyView({ study }: { study: CaseStudyContent }) {
               {block.name === "doorvest-panels" && (
                 <DoorvestPanels caption={block.caption} />
               )}
+              {block.name === "blcksht-vibe-sort" && (
+                <BlckshtVibeSort caption={block.caption} />
+              )}
+              {block.name === "blcksht-rename" && (
+                <BlckshtRename caption={block.caption} />
+              )}
+              {block.name === "blcksht-guest-flow" && (
+                <BlckshtGuestFlow caption={block.caption} />
+              )}
               {block.name === "live-research-stickies" && (
                 <LiveResearchStickies caption={block.caption} />
               )}
@@ -651,8 +671,26 @@ export default function CaseStudyView({ study }: { study: CaseStudyContent }) {
         if (block.images && block.images.length > 0) {
           if (block.variant === "grid") {
             return (
-              <Reveal as="div" className={`${styles.block} ${widthOf(block, styles.wide)}`} key={i} amount={0.15}>
-                <div className={styles.imageGrid}>
+              <Reveal
+                as="div"
+                className={`${styles.block} ${widthOf(block, styles.wide)}`}
+                key={i}
+                amount={0.15}
+                style={
+                  block.maxWidth
+                    ? { maxWidth: `calc(${block.maxWidth}px + 2 * var(--cs-gutter))` }
+                    : undefined
+                }
+              >
+                <div
+                  className={styles.imageGrid}
+                  data-cols={block.columns ? "" : undefined}
+                  style={
+                    block.columns
+                      ? ({ "--cols": block.columns } as React.CSSProperties)
+                      : undefined
+                  }
+                >
                   {block.images.map((im, j) => (
                     <Figure img={im} key={j} />
                   ))}

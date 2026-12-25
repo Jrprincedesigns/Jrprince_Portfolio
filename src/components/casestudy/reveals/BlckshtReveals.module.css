@@ -1,0 +1,303 @@
+/* Shared by the three BLCKSHT reveals. Each one is laid out in its own fixed
+   coordinate space and scaled to the container (JS sets --s from a
+   ResizeObserver, like DoorvestPanels). Type is set large on the stage so it
+   stays readable when the stage shrinks to a phone. */
+.figure {
+  --bk-purple: #5d3a9b;
+  --bk-purple-light: #a98be0; /* purple for text and lines on the dark field */
+  --bk-teal: #00bf9c;
+  --bk-peach: #fffae1;
+  --bk-ink: #121212;
+  --bk-surface: #1c1c1e;
+  --bk-line: rgba(255, 255, 255, 0.14);
+  --bk-muted: #b4b4b8;
+  --bk-red: #ff6b6b;
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: clamp(14px, 2vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(90% 90% at 80% 0%, rgba(93, 58, 155, 0.34), transparent 65%),
+    #18171b;
+}
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1200px;
+  transform: scale(var(--s, 0.5));
+  transform-origin: top left;
+  color: #fff;
+}
+.stageVibe { aspect-ratio: 1200 / 720; }
+.stageVibe .canvas { height: 720px; }
+.stageRename { aspect-ratio: 1200 / 720; }
+.stageRename .canvas { height: 720px; }
+.stageGuest { aspect-ratio: 1200 / 850; }
+.stageGuest .canvas { height: 850px; }
+
+.abs { position: absolute; }
+
+.display {
+  margin: 0;
+  font-family: var(--font-bebas), var(--font-condensed), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.caption {
+  margin-top: 14px;
+  margin-inline: auto;
+  max-width: 62ch;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--cs-muted);
+}
+
+/* ---- Phones (rename + guest flow) ---- */
+.phone {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 44px;
+  background: #000;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.16),
+    0 30px 70px rgba(0, 0, 0, 0.5);
+}
+.phoneImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- 1. Vibe sort ---- */
+.eventCard {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+}
+.eventPhoto {
+  display: block;
+  width: 100%;
+  height: 392px;
+  object-fit: cover;
+}
+.eventTitle {
+  position: absolute;
+  left: 28px;
+  top: 420px;
+  font-size: 46px;
+  white-space: nowrap;
+}
+.eventNote {
+  position: absolute;
+  left: 28px;
+  top: 480px;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--bk-muted);
+}
+.slot {
+  position: absolute;
+  box-sizing: border-box;
+  height: 60px;
+  border-radius: 30px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+.source {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: var(--bk-surface);
+  border: 2px solid var(--bk-line);
+}
+.sourceWin {
+  position: absolute;
+  inset: -2px;
+  border-radius: 28px;
+  border: 3px solid var(--bk-teal);
+  background: rgba(0, 191, 156, 0.1);
+}
+.sourceName {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+}
+.pill {
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 60px;
+  border-radius: 30px;
+  background: var(--bk-peach);
+  color: var(--bk-ink);
+  font-size: 27px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pillGuess {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 2px solid var(--bk-line);
+}
+.pillPicked {
+  background: transparent;
+  color: var(--bk-peach);
+  border: 2px solid rgba(255, 250, 225, 0.4);
+}
+.link {
+  position: absolute;
+  width: 3px;
+  background: var(--bk-purple-light);
+  transform-origin: top;
+}
+.agreement {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 58px;
+  border-radius: 29px;
+  background: var(--bk-purple);
+  font-size: 28px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rule {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-size: 68px;
+  white-space: nowrap;
+}
+.rule :first-child { color: var(--bk-teal); }
+.ruleSep { color: rgba(255, 255, 255, 0.45); }
+
+/* ---- 2. Rename ---- */
+.track {
+  position: absolute;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bk-purple-light);
+  transform-origin: left;
+}
+.icon {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 38px;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.14),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.iconImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.month {
+  position: absolute;
+  text-align: center;
+  font-size: 46px;
+}
+.rejected {
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border-radius: 18px;
+  border: 2px solid var(--bk-red);
+  background: #2b1719;
+  color: #ffd9d9;
+  font-size: 28px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rejected::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: #2b1719;
+  border-right: 2px solid var(--bk-red);
+  border-bottom: 2px solid var(--bk-red);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* ---- 3. Guest flow ---- */
+.pulse {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 4px solid var(--bk-teal);
+}
+.tap {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 304px;
+  box-sizing: border-box;
+  padding: 44px 24px 0;
+  border-radius: 34px 34px 0 0;
+  background: var(--bk-ink);
+  border-top: 1px solid var(--bk-line);
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 44px;
+  height: 5px;
+  margin-left: -22px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.sheetTitle { font-size: 46px; }
+.sheetBtn {
+  display: grid;
+  place-items: center;
+  height: 62px;
+  margin-top: 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--bk-ink);
+  font-size: 23px;
+  font-weight: 500;
+}
+.sheetBtn + .sheetBtn { margin-top: 14px; }
+.step {
+  position: absolute;
+  text-align: center;
+  font-size: 46px;
+  white-space: nowrap;
+}
+.stepAccent { color: var(--bk-teal); }

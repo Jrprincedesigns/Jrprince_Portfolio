@@ -301,6 +301,46 @@
   margin-top: 1.25rem;
 }
 
+/* "More projects coming soon": a dashed outline instead of a brand band. */
+.placeholder {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 24rem;
+  text-align: center;
+  background: transparent;
+  border: 1.5px dashed rgba(29, 29, 27, 0.28);
+  color: var(--ink, #1d1d1b);
+}
+
+.placeholder:hover {
+  transform: none;
+}
+
+.placeholderMark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(29, 29, 27, 0.28);
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.placeholderTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.placeholderText {
+  font-size: 0.9375rem;
+  opacity: 0.7;
+}
+
 @media (max-width: 720px) {
   /* The count and "Swipe" say enough on a phone; the dashes would crowd the
      heading off its line. */
