@@ -88,12 +88,12 @@
 /* On phones the four links fill the dock, so the résumé and email icons step
    out; both are in the footer's Contact list. */
 @media (max-width: 480px) {
-  .icon,
+  .dock .icon,
   .sep {
     display: none;
   }
 
-  .link {
+  .dock .link {
     padding: 0 0.75rem;
   }
 }
