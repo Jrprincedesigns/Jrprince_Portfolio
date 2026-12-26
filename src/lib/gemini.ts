@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { caseOrder, getCaseStudy } from "@/data/caseStudyContent";
-import { introduction, approach, clients } from "@/data/home";
+import { about, approach, clients } from "@/data/home";
+import { resume } from "@/data/resume";
 import { site } from "@/data/site";
 
 /**
@@ -49,14 +50,52 @@ function caseStudyDigest(): string {
     .join("\n\n");
 }
 
+/** The résumé as plain text: roles, dates and highlights. */
+function resumeDigest(): string {
+  type Role = {
+    company: string;
+    title: string;
+    dates?: string;
+    context?: string;
+    highlights: string[];
+  };
+  const role = (r: Role) =>
+    [
+      `## ${r.company} — ${r.title}${r.dates ? ` (${r.dates})` : ""}`,
+      r.context,
+      ...r.highlights.map((h) => `- ${h}`),
+    ]
+      .filter(Boolean)
+      .join("\n");
+  return [
+    `Headline: ${resume.headline}`,
+    `Summary: ${resume.summary}`,
+    `Core expertise: ${resume.expertise.join(", ")}`,
+    "",
+    "# Experience",
+    resume.experience.map(role).join("\n\n"),
+    "",
+    "# Ventures & consulting (founder and consulting work, concurrent with full-time roles)",
+    resume.ventures.map(role).join("\n\n"),
+    "",
+    "# Tools",
+    Object.entries(resume.tools)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join("\n"),
+    "",
+    "# Education",
+    resume.education.join("\n"),
+  ].join("\n");
+}
+
 /**
  * Builds the system instruction that grounds the assistant in this portfolio.
- * It's assembled from the same data the site renders — case studies, bio, the
- * approach, and the client list — so the assistant can never drift from what's
- * actually published.
+ * It's assembled from the same data the site renders — bio, résumé, the
+ * approach, the client list and the case studies — so the assistant can never
+ * drift from what's actually published.
  */
 export function buildSystemInstruction(): string {
-  const bio = `${introduction.lead}${introduction.body}`;
+  const bio = about.bio.join("\n\n");
   const approachText = approach
     .map((a) => `${a.n} ${a.title.replace(/\.$/, "")} — ${a.body}`)
     .join("\n");
@@ -70,12 +109,17 @@ export function buildSystemInstruction(): string {
     "- Be warm, concise, and specific. Aim for 2–4 sentences unless asked for detail.",
     "- Only answer using the information below. If you don't know, say so and point the visitor to the contact options.",
     "- When a project is relevant, name it and cite its /work/ link.",
+    `- For work history, roles and dates, use the résumé below; the full PDF is at ${site.resume}.`,
     "- Never invent metrics, clients, employers, or facts that aren't provided here.",
     `- Availability: ${site.availability}. For direct contact, share the email ${site.email}.`,
     "",
     `About ${site.name}: ${site.description}`,
     "",
-    `Background: ${bio}`,
+    "# Bio",
+    bio,
+    "",
+    "# Résumé",
+    resumeDigest(),
     "",
     "# How I work",
     approachText,
