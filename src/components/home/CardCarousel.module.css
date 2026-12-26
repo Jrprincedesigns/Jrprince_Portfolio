@@ -224,6 +224,15 @@
   transition: background var(--dur-fast) var(--ease-out);
 }
 
+.lockPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .card:hover .pill.cover,
 .pill:hover {
   background: rgba(253, 248, 243, 0.14);

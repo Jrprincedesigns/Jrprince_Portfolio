@@ -61,6 +61,6 @@ export default function Nav() {
   );
 
   // Home and the case studies carry the bottom dock (HomeDock) instead.
-  if (pathname === "/" || pathname.startsWith("/work/")) return null;
+  if (pathname === "/" || pathname.startsWith("/work/") || pathname.startsWith("/locked/")) return null;
   return pill;
 }

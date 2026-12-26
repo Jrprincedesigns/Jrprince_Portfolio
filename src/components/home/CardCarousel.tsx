@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import CaseLock, { unlockedFlag } from "@/components/CaseLock";
 import styles from "./CardCarousel.module.css";
 
 export interface CarouselCard {
@@ -17,6 +18,8 @@ export interface CarouselCard {
   links: { label: string; href: string; external?: boolean }[];
   /** A quiet dashed "coming soon" card: no link, no image. */
   placeholder?: boolean;
+  /** Slug of a password-protected case study this card leads to. */
+  locked?: string;
 }
 
 /**
@@ -40,6 +43,21 @@ export default function CardCarousel({
   const [active, setActive] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  // Locked cards this browser has already unlocked, and the one whose
+  // password field was opened from its Unlock pill.
+  const [unlocked, setUnlocked] = useState<Record<string, boolean>>({});
+  const [openLock, setOpenLock] = useState<string | null>(null);
+
+  useEffect(() => {
+    const found: Record<string, boolean> = {};
+    for (const c of cards) {
+      if (!c.locked) continue;
+      try {
+        if (localStorage.getItem(unlockedFlag(c.locked))) found[c.locked] = true;
+      } catch {}
+    }
+    setUnlocked(found);
+  }, [cards]);
 
   // The active card is the one whose left edge is nearest the row's start.
   useEffect(() => {
@@ -228,6 +246,7 @@ export default function CardCarousel({
                 </li>
               );
             }
+            const isLocked = !!c.locked && !unlocked[c.locked];
             return (
               <li key={c.key} className={styles.item}>
                 <article
@@ -242,11 +261,25 @@ export default function CardCarousel({
                         <span className={styles.cardSub}>{c.title}</span>
                       )}
                     </h3>
-                    {main && (
-                      <CardLink
-                        link={main}
-                        className={`${styles.pill} ${styles.cover}`}
-                      />
+                    {isLocked ? (
+                      <button
+                        type="button"
+                        className={`${styles.pill} ${styles.lockPill}`}
+                        onClick={() => setOpenLock(c.key)}
+                      >
+                        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                          <rect x="4" y="9" width="12" height="8.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                          <path d="M6.75 9V6.5a3.25 3.25 0 0 1 6.5 0V9" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                        </svg>
+                        Unlock case study
+                      </button>
+                    ) : (
+                      main && (
+                        <CardLink
+                          link={main}
+                          className={`${styles.pill} ${styles.cover}`}
+                        />
+                      )
                     )}
                   </header>
 
@@ -286,6 +319,16 @@ export default function CardCarousel({
                         />
                       ))}
                     </div>
+                  )}
+
+                  {isLocked && (
+                    <CaseLock
+                      slug={c.locked!}
+                      project={c.project}
+                      variant="card"
+                      open={openLock === c.key}
+                      onClose={() => setOpenLock(null)}
+                    />
                   )}
                 </article>
               </li>

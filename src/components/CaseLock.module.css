@@ -1,0 +1,183 @@
+.lock {
+  display: grid;
+  place-items: center;
+  color: #fdf8f3;
+}
+
+/* Card: an overlay over the whole card, shown on hover, focus, or when open. */
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.5rem;
+  border-radius: inherit;
+  background: rgba(16, 16, 18, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast, 0.2s) var(--ease-out, ease);
+}
+
+:global(article):hover > .card,
+:global(article):focus-within > .card,
+.card[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Touch screens have no hover: the card's Unlock pill opens the field. */
+@media (hover: none) {
+  :global(article):hover > .card:not([data-open]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.page {
+  width: 100%;
+}
+
+.unlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  background: #fdf8f3;
+  color: #101012;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--dur-fast, 0.2s) var(--ease-out, ease);
+}
+
+.unlock:hover {
+  transform: translateY(-1px);
+}
+
+.unlock:focus-visible,
+.submit:focus-visible,
+.cancel:focus-visible {
+  outline: 2px solid #fdf8f3;
+  outline-offset: 3px;
+}
+
+.form {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(22rem, 100%);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.3rem 0.3rem 0.3rem 1.1rem;
+  border: 1.5px solid rgba(253, 248, 243, 0.35);
+  border-radius: var(--radius-pill, 999px);
+  background: rgba(253, 248, 243, 0.1);
+  transition: border-color var(--dur-fast, 0.2s) ease;
+}
+
+.field:focus-within {
+  border-color: #fdf8f3;
+}
+
+.field[data-error] {
+  border-color: #ff8a80;
+  background: rgba(255, 138, 128, 0.12);
+}
+
+.field[data-shake] {
+  animation: shake 0.36s var(--ease-out, ease);
+}
+
+@keyframes shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field[data-shake] {
+    animation: none;
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(253, 248, 243, 0.55);
+}
+
+.submit {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fdf8f3;
+  color: #101012;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  cursor: progress;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(16, 16, 18, 0.25);
+  border-top-color: #101012;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  min-height: 1.25rem;
+  color: #ffb4ab;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.cancel {
+  border: 0;
+  background: none;
+  color: rgba(253, 248, 243, 0.75);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
