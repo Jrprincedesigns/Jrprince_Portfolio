@@ -1,0 +1,56 @@
+.page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 5rem 1.5rem;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(253, 248, 243, 0.12), transparent 60%),
+    var(--band);
+  color: #fdf8f3;
+}
+
+.back {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.back:hover,
+.back:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(26rem, 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.note {
+  margin-bottom: 1.25rem;
+  opacity: 0.8;
+}

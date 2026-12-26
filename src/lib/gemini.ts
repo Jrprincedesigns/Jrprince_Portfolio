@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { caseOrder, getCaseStudy } from "@/data/caseStudyContent";
+import { isLockedCase } from "@/data/lockedCases";
 import { about, approach, clients } from "@/data/home";
 import { resume } from "@/data/resume";
 import { site } from "@/data/site";
@@ -32,6 +33,14 @@ function caseStudyDigest(): string {
     .map((slug) => {
       const c = getCaseStudy(slug);
       if (!c) return null;
+      // A password-protected study: name and link only, never its contents.
+      if (isLockedCase(slug)) {
+        return [
+          `## ${c.project} (password-protected case study)`,
+          "Its details are private: only say that it is password protected.",
+          `Link: /work/${c.slug}`,
+        ].join("\n");
+      }
       const meta = c.meta.map((m) => `${m.label}: ${m.value}`).join(" · ");
       const focus = c.focusAreas?.length
         ? `Focus: ${c.focusAreas.join(", ")}`

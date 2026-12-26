@@ -7,6 +7,7 @@ import HomeDock, { type DockLink } from "@/components/home/HomeDock";
 import HomeFooter from "@/components/home/HomeFooter";
 import PageArt from "@/components/home/PageArt";
 import { caseStudies, sideProjects } from "@/data/home";
+import { isLockedCase } from "@/data/lockedCases";
 
 /**
  * LENXPRINCE DESIGN — home. One screen of hero (the terracotta studio scene
@@ -40,6 +41,9 @@ const sideCards: CarouselCard[] = sideProjects.length
           ...l,
           external: l.href.startsWith("http"),
         })),
+        locked: p.links
+          .map((l) => l.href.match(/^\/work\/([^/?#]+)/)?.[1])
+          .find((slug) => slug && isLockedCase(slug)),
       })),
       {
         key: "coming-soon",
